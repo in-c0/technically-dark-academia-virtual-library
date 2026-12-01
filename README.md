@@ -2,6 +2,15 @@
 
 A virtual bookshop and library where curiosity becomes an explorable place.
 
+## Current product direction (2026-12-02)
+
+**Read these before continuing the work session.** The production discovery experience must prioritize real contemporary books, bestseller/new-release curation, and diverse current academic research, not fictional reading fixtures or address-directory size. The original fixtures remain explicitly fictional interaction tests.
+
+- [Product experience vision (original conversation design)](docs/PRODUCT_EXPERIENCE_VISION_2026-12-02.md)
+- [Real-world experiences, spatial composition and arrival routing](docs/REAL_WORLD_SPACES_AND_ARRIVAL.md) — current proposed acceptance criteria, venue capability ladder, and first-visit/resume rules.
+
+The existing prototype description below is not evidence that these new requirements are implemented.
+
 ## Web prototype
 
 From the repository root, run `python -m http.server 8000` and open <http://localhost:8000>. The reader has five original fictional volumes with opening passages, marginalia and related reading threads. Notes can be saved to this browser or downloaded as Markdown.
