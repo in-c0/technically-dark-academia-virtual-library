@@ -2,6 +2,10 @@
 
 Read **docs/ART_DIRECTION.md** and **docs/CONTENT_PACK.md** before building or publishing game-facing UI. This creative pack is meant to be integrated into the real game, not copied into a generic slideshow or placeholder scene.
 
+## Current required direction (2026-12-02)
+
+Read [product experience vision](PRODUCT_EXPERIENCE_VISION_2026-12-02.md), [real-world spaces](REAL_WORLD_SPACES_AND_ARRIVAL.md), [experience import/expansion/arrival](EXPERIENCE_IMPORT_EXPANSION_ARRIVAL.md) and [Global Virtual Venue Network](GLOBAL_VIRTUAL_VENUE_NETWORK.md) before continuing implementation. These supersede fixture-first production browsing. Real current books and diverse academic research are P0; the five fictional volumes are interaction test fixtures only. The global venue discovery surface must reference the actual CareerUniverse interactive globe, with verified virtual-tour eligibility and functional visit/return. No new art or globe implementation is verified by this handoff.
+
 ## Public artwork
 - assets/concept/tda-everyday-bookshop.png — **primary emotional reference** for the actual first playable bookshop. A plausible, airy, quiet, human-scale bookstore with diverse covers.
 - assets/concept/tda-grand-bookshop.png — **aspirational TDA flagship** reference for broader world direction, not an already-built location.
