@@ -1,0 +1,761 @@
+{
+  "schemaVersion": 1,
+  "market": "AU",
+  "verifiedOn": "2026-12-02",
+  "collectionName": "On the front table",
+  "selection": "Editorial selection across several Australian bestseller sources and familiar backlist; order is editorial. Chart evidence refers to the work, not necessarily this ISBN.",
+  "sources": {
+    "aba": {
+      "name": "Australian Booksellers Association buying group / NielsenIQ BookScan",
+      "url": "https://loveyourbookshop.org.au/aba-top-10/",
+      "period": "week ending 2026-11-21"
+    },
+    "readings": {
+      "name": "Readings monthly bestsellers",
+      "url": "https://www.readings.com.au/news/our-october-2026-bestsellers",
+      "period": "October 2026"
+    },
+    "readings-week": {
+      "name": "Readings bestselling books",
+      "url": "https://www.readings.com.au/collections/bestselling-books",
+      "period": "undated weekly list; retrieved 2026-12-02"
+    },
+    "industry": {
+      "name": "Books+Publishing bestseller reports",
+      "url": "https://www.booksandpublishing.com.au/category/newsletters/friday-newsletter/bestsellers/",
+      "period": "2026 reports; the Project Hail Mary signal is Q2 print, not latest week"
+    },
+    "dymocks": {
+      "name": "Dymocks bestseller list",
+      "url": "https://www.dymocks.com.au/bestsellers",
+      "period": "retrieved 2026-12-02; ranking period unconfirmed"
+    },
+    "dymocks-popular": {
+      "name": "Dymocks Popular Books",
+      "url": "https://www.dymocks.com.au/popular",
+      "period": "retrieved 2026-12-02; ranking period unconfirmed"
+    },
+    "penguin": {
+      "name": "Penguin Books Australia weekly bestsellers",
+      "url": "https://www.penguin.com.au/books/bestsellers",
+      "period": "retrieved 2026-12-02; publisher list"
+    }
+  },
+  "books": [
+    {
+      "id": "the-german-ward",
+      "title": "The German Ward",
+      "authors": [
+        "Pip Williams"
+      ],
+      "shelf": "Fiction",
+      "placement": "front",
+      "edition": {
+        "format": "print",
+        "isbn13": "9781923135444"
+      },
+      "chartEvidenceIds": [
+        "aba",
+        "readings",
+        "dymocks"
+      ],
+      "editionLinks": [
+        {
+          "provider": "Harry Hartog",
+          "kind": "bookseller",
+          "url": "https://www.harryhartog.com.au/products/the-german-ward-pip-williams-9781923135444",
+          "verification": "http_200_and_edition_match"
+        },
+        {
+          "provider": "Simon & Schuster Australia",
+          "kind": "publisher",
+          "url": "https://www.simonandschuster.com.au/books/The-German-Ward/Pip-Williams/9781923135444",
+          "verification": "http_200_and_edition_match"
+        }
+      ],
+      "coverReference": {
+        "sourcePageUrl": "https://www.simonandschuster.com.au/books/The-German-Ward/Pip-Williams/9781923135444",
+        "imageReferenceUrl": "https://d28hgpri8am2if.cloudfront.net/book_images/onix/cvr9781923135444/the-german-ward-9781923135444_lg.jpg",
+        "provider": "Simon & Schuster Australia",
+        "displayPermission": "unverified"
+      },
+      "externalPreview": {
+        "provider": "Dymocks",
+        "url": "https://www.dymocks.com.au/blog/german-ward-extract",
+        "verification": "retailer extract page confirmed through an independent web fetch; direct automated request refused",
+        "kind": "external_extract"
+      }
+    },
+    {
+      "id": "peck-and-peck",
+      "title": "Peck & Peck",
+      "authors": [
+        "Bonnie Garmus"
+      ],
+      "shelf": "Fiction",
+      "placement": "front",
+      "edition": {
+        "format": "print",
+        "isbn13": "9781786588821"
+      },
+      "chartEvidenceIds": [
+        "aba",
+        "dymocks"
+      ],
+      "editionLinks": [
+        {
+          "provider": "Readings",
+          "kind": "bookseller",
+          "url": "https://www.readings.com.au/product/9781786588821/peck-peck--bonnie-garmus--2026--9781786588821",
+          "verification": "http_200_and_edition_match"
+        },
+        {
+          "provider": "Harry Hartog",
+          "kind": "bookseller",
+          "url": "https://www.harryhartog.com.au/products/peck-peck",
+          "verification": "http_200_and_edition_match"
+        }
+      ],
+      "coverReference": {
+        "sourcePageUrl": "https://www.readings.com.au/product/9781786588821/peck-peck--bonnie-garmus--2026--9781786588821",
+        "imageReferenceUrl": "https://thumbs.readings.com.au/0reLdFqpm3hmExlh_qMwltdJjAI=/0x500/https://readings-v4-production.s3.amazonaws.com/assets/89b/4bb/102/89b4bb1020558a5778846fe6b1bba64a396e4c40/978178658882120260728-2-zm3xk0.jpg",
+        "provider": "Readings",
+        "displayPermission": "unverified"
+      }
+    },
+    {
+      "id": "chain-reaction",
+      "title": "Chain Reaction",
+      "authors": [
+        "Lee Child",
+        "Andrew Child"
+      ],
+      "shelf": "Crime & Thriller",
+      "placement": "front",
+      "edition": {
+        "format": "print",
+        "isbn13": "9781911754251"
+      },
+      "chartEvidenceIds": [
+        "industry",
+        "penguin"
+      ],
+      "editionLinks": [
+        {
+          "provider": "Penguin Books Australia",
+          "kind": "publisher",
+          "url": "https://www.penguin.com.au/books/chain-reaction-9781911754251",
+          "verification": "http_200_and_edition_match"
+        },
+        {
+          "provider": "Harry Hartog",
+          "kind": "bookseller",
+          "url": "https://www.harryhartog.com.au/products/chain-reaction-lee-child-9781911754251",
+          "verification": "http_200_and_edition_match"
+        }
+      ],
+      "coverReference": {
+        "sourcePageUrl": "https://www.penguin.com.au/books/chain-reaction-9781911754251",
+        "imageReferenceUrl": "https://cdn2.penguin.com.au/covers/400/9781911754251.jpg",
+        "provider": "Penguin Books Australia",
+        "displayPermission": "unverified"
+      }
+    },
+    {
+      "id": "sabr",
+      "title": "Sabr",
+      "authors": [
+        "Usman Khawaja"
+      ],
+      "shelf": "Biography & Memoir",
+      "placement": "front",
+      "edition": {
+        "format": "print",
+        "isbn13": "9781761344268"
+      },
+      "chartEvidenceIds": [
+        "aba",
+        "industry",
+        "penguin"
+      ],
+      "editionLinks": [
+        {
+          "provider": "Harry Hartog",
+          "kind": "bookseller",
+          "url": "https://www.harryhartog.com.au/products/sabr-usman-khawaja-9781761344268",
+          "verification": "http_200_and_edition_match"
+        },
+        {
+          "provider": "Penguin Books Australia",
+          "kind": "publisher",
+          "url": "https://www.penguin.com.au/books/sabr-9781761344268",
+          "verification": "http_200_and_edition_match"
+        }
+      ],
+      "coverReference": {
+        "sourcePageUrl": "https://www.penguin.com.au/books/sabr-9781761344268",
+        "imageReferenceUrl": "https://cdn2.penguin.com.au/covers/400/9781761344268.jpg",
+        "provider": "Penguin Books Australia",
+        "displayPermission": "unverified"
+      }
+    },
+    {
+      "id": "simple-weeknights",
+      "title": "Simple Weeknights",
+      "authors": [
+        "Nicole Maguire"
+      ],
+      "shelf": "Cooking",
+      "placement": "front",
+      "edition": {
+        "format": "print",
+        "isbn13": "9781761568084"
+      },
+      "chartEvidenceIds": [
+        "industry"
+      ],
+      "editionLinks": [
+        {
+          "provider": "Harry Hartog",
+          "kind": "bookseller",
+          "url": "https://www.harryhartog.com.au/products/simple-weeknights",
+          "verification": "http_200_and_edition_match"
+        },
+        {
+          "provider": "Matilda Bookshop",
+          "kind": "bookseller",
+          "url": "https://shop.matildabookshop.com.au/p/simple-weeknights",
+          "verification": "http_200_and_edition_match"
+        }
+      ],
+      "coverReference": {
+        "sourcePageUrl": "https://www.harryhartog.com.au/products/simple-weeknights",
+        "imageReferenceUrl": "https://www.harryhartog.com.au/cdn/shop/files/simple-weeknights.jpg?v=1787110823&width=1200",
+        "provider": "Harry Hartog",
+        "displayPermission": "unverified"
+      }
+    },
+    {
+      "id": "sprinkle-in-time",
+      "title": "A Sprinkle in Time (Dog Man #15)",
+      "authors": [
+        "Dav Pilkey"
+      ],
+      "shelf": "Kids & Comics",
+      "placement": "front",
+      "edition": {
+        "format": "print",
+        "isbn13": "9781546199359"
+      },
+      "chartEvidenceIds": [
+        "aba",
+        "industry"
+      ],
+      "editionLinks": [
+        {
+          "provider": "Readings",
+          "kind": "bookseller",
+          "url": "https://www.readings.com.au/product/9781546199359/a-sprinkle-in-time-a-graphic-novel-dog-man-15--dav-pilkey--2026--9781546199359",
+          "verification": "http_200_and_edition_match"
+        }
+      ],
+      "coverReference": {
+        "sourcePageUrl": "https://www.readings.com.au/product/9781546199359/a-sprinkle-in-time-a-graphic-novel-dog-man-15--dav-pilkey--2026--9781546199359",
+        "imageReferenceUrl": "https://thumbs.readings.com.au/JEcXoX2augzBXFXHl8VgOHJUzKk=/0x500/https://readings-v4-production.s3.amazonaws.com/assets/afd/cb8/038/afdcb80389e3ca5cfa2b918d8f676d58c1700868/978154619935920260825-2-50z5ez.jpg",
+        "provider": "Readings",
+        "displayPermission": "unverified"
+      }
+    },
+    {
+      "id": "american-hagwon",
+      "title": "American Hagwon",
+      "authors": [
+        "Min Jin Lee"
+      ],
+      "shelf": "Fiction",
+      "placement": "front",
+      "edition": {
+        "format": "print",
+        "isbn13": "9780008823917"
+      },
+      "chartEvidenceIds": [
+        "readings",
+        "dymocks"
+      ],
+      "editionLinks": [
+        {
+          "provider": "Harry Hartog",
+          "kind": "bookseller",
+          "url": "https://www.harryhartog.com.au/products/american-hagwon",
+          "verification": "http_200_and_edition_match"
+        }
+      ],
+      "coverReference": {
+        "sourcePageUrl": "https://www.harryhartog.com.au/products/american-hagwon",
+        "imageReferenceUrl": "https://www.harryhartog.com.au/cdn/shop/files/american-hagwon_2.jpg?v=1773199378&width=1200",
+        "provider": "Harry Hartog",
+        "displayPermission": "unverified"
+      }
+    },
+    {
+      "id": "court-of-splintered-harmony",
+      "title": "A Court of Splintered Harmony",
+      "authors": [
+        "Sarah J. Maas"
+      ],
+      "shelf": "Fantasy & Romance",
+      "placement": "front",
+      "edition": {
+        "format": "print",
+        "isbn13": "9781037200076"
+      },
+      "chartEvidenceIds": [
+        "industry",
+        "readings"
+      ],
+      "editionLinks": [
+        {
+          "provider": "Readings",
+          "kind": "bookseller",
+          "url": "https://www.readings.com.au/product/9781037200076/a-court-of-thorns-and-roses-6--sarah-j-maas--2026--9781037200076",
+          "verification": "http_200_and_edition_match"
+        },
+        {
+          "provider": "Books Kinokuniya Australia",
+          "kind": "bookseller",
+          "url": "https://kinokuniya.com.au/products/9781037200076",
+          "verification": "http_200_and_edition_match"
+        }
+      ],
+      "coverReference": {
+        "sourcePageUrl": "https://www.readings.com.au/product/9781037200076/a-court-of-thorns-and-roses-6--sarah-j-maas--2026--9781037200076",
+        "imageReferenceUrl": "https://thumbs.readings.com.au/c_rIqXkJz-ZSZ0i7MGyvxg5_xCM=/0x500/https://readings-v4-production.s3.amazonaws.com/assets/207/f23/15e/207f2315e26919015b973b4d794cfd9018144d60/A-Court-of-Splintered-Harmony.jpg",
+        "provider": "Readings",
+        "displayPermission": "unverified"
+      }
+    },
+    {
+      "id": "fruit-fly",
+      "title": "Fruit Fly",
+      "authors": [
+        "Josh Silver"
+      ],
+      "shelf": "Fiction",
+      "placement": "browse",
+      "edition": {
+        "format": "print",
+        "isbn13": "9781836431473"
+      },
+      "chartEvidenceIds": [
+        "aba",
+        "readings"
+      ],
+      "editionLinks": [
+        {
+          "provider": "Readings",
+          "kind": "bookseller",
+          "url": "https://www.readings.com.au/product/9781836431473/fruit-fly--josh-silver--2026--9781836431473",
+          "verification": "http_200_and_edition_match"
+        }
+      ],
+      "coverReference": {
+        "sourcePageUrl": "https://www.readings.com.au/product/9781836431473/fruit-fly--josh-silver--2026--9781836431473",
+        "imageReferenceUrl": "https://thumbs.readings.com.au/nLHCDFtuMQzsuHR5C20X31bfyj8=/0x500/https://readings-v4-production.s3.amazonaws.com/assets/13a/0f8/c63/13a0f8c636f4a44026c0e8cae4839930b50f0e92/978183643147320261105-2-dijqmc.jpg",
+        "provider": "Readings",
+        "displayPermission": "unverified"
+      }
+    },
+    {
+      "id": "songs-from-the-firefront",
+      "title": "Songs from the Firefront",
+      "authors": [
+        "Tim Winton"
+      ],
+      "shelf": "Nonfiction",
+      "placement": "browse",
+      "edition": {
+        "format": "print",
+        "isbn13": "9781761622373"
+      },
+      "chartEvidenceIds": [
+        "aba"
+      ],
+      "editionLinks": [
+        {
+          "provider": "Penguin Books Australia",
+          "kind": "publisher",
+          "url": "https://www.penguin.com.au/books/songs-from-the-firefront-9781761622373",
+          "verification": "http_200_and_edition_match"
+        },
+        {
+          "provider": "Harry Hartog",
+          "kind": "bookseller",
+          "url": "https://www.harryhartog.com.au/products/songs-from-the-firefront",
+          "verification": "http_200_and_edition_match"
+        }
+      ],
+      "coverReference": {
+        "sourcePageUrl": "https://www.penguin.com.au/books/songs-from-the-firefront-9781761622373",
+        "imageReferenceUrl": "https://cdn2.penguin.com.au/covers/400/9781761622373.jpg",
+        "provider": "Penguin Books Australia",
+        "displayPermission": "unverified"
+      }
+    },
+    {
+      "id": "the-things-we-never-say",
+      "title": "The Things We Never Say",
+      "authors": [
+        "Elizabeth Strout"
+      ],
+      "shelf": "Fiction",
+      "placement": "browse",
+      "edition": {
+        "format": "print",
+        "isbn13": "9780241814307"
+      },
+      "chartEvidenceIds": [
+        "aba",
+        "readings"
+      ],
+      "editionLinks": [
+        {
+          "provider": "Harry Hartog",
+          "kind": "bookseller",
+          "url": "https://www.harryhartog.com.au/products/the-things-we-never-say-elizabeth-strout-9780241814307",
+          "verification": "http_200_and_edition_match"
+        },
+        {
+          "provider": "Penguin Books Australia",
+          "kind": "publisher",
+          "url": "https://www.penguin.com.au/books/the-things-we-never-say-9780241814307",
+          "verification": "http_200_and_edition_match"
+        }
+      ],
+      "coverReference": {
+        "sourcePageUrl": "https://www.penguin.com.au/books/the-things-we-never-say-9780241814307",
+        "imageReferenceUrl": "https://cdn2.penguin.com.au/covers/400/9780241814307.jpg",
+        "provider": "Penguin Books Australia",
+        "displayPermission": "unverified"
+      }
+    },
+    {
+      "id": "partita",
+      "title": "Partita",
+      "authors": [
+        "Barbara Kingsolver"
+      ],
+      "shelf": "Fiction",
+      "placement": "browse",
+      "edition": {
+        "format": "print",
+        "isbn13": "9780571404728"
+      },
+      "chartEvidenceIds": [
+        "aba",
+        "readings"
+      ],
+      "editionLinks": [
+        {
+          "provider": "Harry Hartog",
+          "kind": "bookseller",
+          "url": "https://www.harryhartog.com.au/products/partita",
+          "verification": "http_200_and_edition_match"
+        }
+      ],
+      "coverReference": {
+        "sourcePageUrl": "https://www.harryhartog.com.au/products/partita",
+        "imageReferenceUrl": "https://www.harryhartog.com.au/cdn/shop/files/9780571404728_75b5b92b-63ab-4286-9109-be796d6b00ba.jpg?v=1784683279&width=1200",
+        "provider": "Harry Hartog",
+        "displayPermission": "unverified"
+      }
+    },
+    {
+      "id": "fight-or-flight",
+      "title": "Fight or Flight (Diary of a Wimpy Kid #21)",
+      "authors": [
+        "Jeff Kinney"
+      ],
+      "shelf": "Kids & Comics",
+      "placement": "browse",
+      "edition": {
+        "format": "print",
+        "isbn13": "9781761351365"
+      },
+      "chartEvidenceIds": [
+        "aba",
+        "industry",
+        "penguin"
+      ],
+      "editionLinks": [
+        {
+          "provider": "Harry Hartog",
+          "kind": "bookseller",
+          "url": "https://www.harryhartog.com.au/products/fight-or-flight-diary-of-a-wimpy-kid-21-jeff-kinney-9781761351365",
+          "verification": "http_200_and_edition_match"
+        },
+        {
+          "provider": "Penguin Books Australia",
+          "kind": "publisher",
+          "url": "https://www.penguin.com.au/books/fight-or-flight-diary-of-a-wimpy-kid-21-9781761351365",
+          "verification": "http_200_and_edition_match"
+        },
+        {
+          "provider": "Readings",
+          "kind": "bookseller",
+          "url": "https://www.readings.com.au/product/9781761351365/fight-or-flight-diary-of-a-wimpy-kid-book-21--jeff-kinney--2026--9781761351365",
+          "verification": "http_200_and_edition_match"
+        }
+      ],
+      "coverReference": {
+        "sourcePageUrl": "https://www.penguin.com.au/books/fight-or-flight-diary-of-a-wimpy-kid-21-9781761351365",
+        "imageReferenceUrl": "https://cdn2.penguin.com.au/covers/400/9781761351365.jpg",
+        "provider": "Penguin Books Australia",
+        "displayPermission": "unverified"
+      }
+    },
+    {
+      "id": "guinness-world-records-2027",
+      "title": "Guinness World Records 2027",
+      "authors": [
+        "Guinness World Records"
+      ],
+      "shelf": "Nonfiction",
+      "placement": "browse",
+      "edition": {
+        "format": "print",
+        "isbn13": "9781806500352"
+      },
+      "chartEvidenceIds": [
+        "industry"
+      ],
+      "editionLinks": [
+        {
+          "provider": "Harry Hartog",
+          "kind": "bookseller",
+          "url": "https://www.harryhartog.com.au/products/guinness-world-records-2027-guinness-world-records-9781806500352",
+          "verification": "http_200_and_edition_match"
+        }
+      ],
+      "coverReference": {
+        "sourcePageUrl": "https://www.harryhartog.com.au/products/guinness-world-records-2027-guinness-world-records-9781806500352",
+        "imageReferenceUrl": "https://www.harryhartog.com.au/cdn/shop/files/9781806500352.jpg?v=1789504408&width=1200",
+        "provider": "Harry Hartog",
+        "displayPermission": "unverified"
+      }
+    },
+    {
+      "id": "the-hollow",
+      "title": "The Hollow",
+      "authors": [
+        "Michael Connelly"
+      ],
+      "shelf": "Crime & Thriller",
+      "placement": "browse",
+      "edition": {
+        "format": "print",
+        "isbn13": "9781761474569"
+      },
+      "chartEvidenceIds": [
+        "readings-week"
+      ],
+      "editionLinks": [
+        {
+          "provider": "Harry Hartog",
+          "kind": "bookseller",
+          "url": "https://www.harryhartog.com.au/products/the-hollow",
+          "verification": "http_200_and_edition_match"
+        }
+      ],
+      "coverReference": {
+        "sourcePageUrl": "https://www.harryhartog.com.au/products/the-hollow",
+        "imageReferenceUrl": "https://www.harryhartog.com.au/cdn/shop/files/9781761474569.jpg?v=1789520404&width=1200",
+        "provider": "Harry Hartog",
+        "displayPermission": "unverified"
+      }
+    },
+    {
+      "id": "the-correspondent",
+      "title": "The Correspondent",
+      "authors": [
+        "Virginia Evans"
+      ],
+      "shelf": "Fiction",
+      "placement": "browse",
+      "edition": {
+        "format": "print",
+        "isbn13": "9781405971553"
+      },
+      "chartEvidenceIds": [
+        "readings"
+      ],
+      "editionLinks": [
+        {
+          "provider": "Penguin Books Australia",
+          "kind": "publisher",
+          "url": "https://www.penguin.com.au/books/the-correspondent-9781405971553",
+          "verification": "http_200_and_edition_match"
+        },
+        {
+          "provider": "Readings",
+          "kind": "bookseller",
+          "url": "https://www.readings.com.au/product/9781405971553/the-correspondent--virginia-evans--2026--9781405971553",
+          "verification": "http_200_and_edition_match"
+        }
+      ],
+      "coverReference": {
+        "sourcePageUrl": "https://www.penguin.com.au/books/the-correspondent-9781405971553",
+        "imageReferenceUrl": "https://cdn2.penguin.com.au/covers/400/9781405971553.jpg",
+        "provider": "Penguin Books Australia",
+        "displayPermission": "unverified"
+      }
+    },
+    {
+      "id": "project-hail-mary",
+      "title": "Project Hail Mary",
+      "authors": [
+        "Andy Weir"
+      ],
+      "shelf": "Science Fiction",
+      "placement": "familiar",
+      "edition": {
+        "format": "print",
+        "isbn13": "9781529157468"
+      },
+      "chartEvidenceIds": [
+        "industry"
+      ],
+      "editionLinks": [
+        {
+          "provider": "Harry Hartog",
+          "kind": "bookseller",
+          "url": "https://www.harryhartog.com.au/products/project-hail-mary-andy-weir-9781529157468",
+          "verification": "http_200_and_edition_match"
+        },
+        {
+          "provider": "Penguin Books Australia",
+          "kind": "publisher",
+          "url": "https://www.penguin.com.au/books/project-hail-mary-9781529157468",
+          "verification": "http_200_and_edition_match"
+        },
+        {
+          "provider": "Readings",
+          "kind": "bookseller",
+          "url": "https://www.readings.com.au/product/9781529157468/project-hail-mary--andy-weir--2022--9781529157468",
+          "verification": "http_200_and_edition_match"
+        }
+      ],
+      "coverReference": {
+        "sourcePageUrl": "https://www.penguin.com.au/books/project-hail-mary-9781529157468",
+        "imageReferenceUrl": "https://cdn2.penguin.com.au/covers/400/9781529157468.jpg",
+        "provider": "Penguin Books Australia",
+        "displayPermission": "unverified"
+      }
+    },
+    {
+      "id": "atomic-habits",
+      "title": "Atomic Habits",
+      "authors": [
+        "James Clear"
+      ],
+      "shelf": "Personal Development",
+      "placement": "familiar",
+      "edition": {
+        "format": "print",
+        "isbn13": "9781847941831"
+      },
+      "chartEvidenceIds": [],
+      "editionLinks": [
+        {
+          "provider": "Harry Hartog",
+          "kind": "bookseller",
+          "url": "https://www.harryhartog.com.au/products/atomic-habits-james-clear-9781847941831",
+          "verification": "http_200_and_edition_match"
+        },
+        {
+          "provider": "Penguin Books Australia",
+          "kind": "publisher",
+          "url": "https://www.penguin.com.au/books/atomic-habits-9781847941831",
+          "verification": "http_200_and_edition_match"
+        },
+        {
+          "provider": "Readings",
+          "kind": "bookseller",
+          "url": "https://www.readings.com.au/product/9781847941831/atomic-habits--james-clear--2018--9781847941831",
+          "verification": "http_200_and_edition_match"
+        }
+      ],
+      "coverReference": {
+        "sourcePageUrl": "https://www.penguin.com.au/books/atomic-habits-9781847941831",
+        "imageReferenceUrl": "https://cdn2.penguin.com.au/covers/400/9781847941831.jpg",
+        "provider": "Penguin Books Australia",
+        "displayPermission": "unverified"
+      }
+    },
+    {
+      "id": "the-let-them-theory",
+      "title": "The Let Them Theory",
+      "authors": [
+        "Mel Robbins"
+      ],
+      "shelf": "Personal Development",
+      "placement": "familiar",
+      "edition": {
+        "format": "print",
+        "isbn13": "9781401994136"
+      },
+      "chartEvidenceIds": [
+        "dymocks-popular"
+      ],
+      "editionLinks": [
+        {
+          "provider": "Penguin Books Australia",
+          "kind": "publisher",
+          "url": "https://www.penguin.com.au/books/the-let-them-theory-9781401994136",
+          "verification": "http_200_and_edition_match"
+        },
+        {
+          "provider": "Harry Hartog",
+          "kind": "bookseller",
+          "url": "https://www.harryhartog.com.au/products/the-let-them-theory-mel-robbins-9781401994136",
+          "verification": "http_200_and_edition_match"
+        }
+      ],
+      "coverReference": {
+        "sourcePageUrl": "https://www.penguin.com.au/books/the-let-them-theory-9781401994136",
+        "imageReferenceUrl": "https://cdn2.penguin.com.au/covers/400/9781401994136.jpg",
+        "provider": "Penguin Books Australia",
+        "displayPermission": "unverified"
+      }
+    },
+    {
+      "id": "before-the-coffee-gets-cold",
+      "title": "Before the Coffee Gets Cold",
+      "authors": [
+        "Toshikazu Kawaguchi"
+      ],
+      "shelf": "Fiction",
+      "placement": "familiar",
+      "edition": {
+        "format": "print",
+        "isbn13": "9781037416095"
+      },
+      "chartEvidenceIds": [
+        "dymocks-popular"
+      ],
+      "editionLinks": [
+        {
+          "provider": "Harry Hartog",
+          "kind": "bookseller",
+          "url": "https://www.harryhartog.com.au/products/before-the-coffee-gets-cold-toshikazu-kawaguchi-9781037416095",
+          "verification": "http_200_and_edition_match"
+        }
+      ],
+      "coverReference": {
+        "sourcePageUrl": "https://www.harryhartog.com.au/products/before-the-coffee-gets-cold-toshikazu-kawaguchi-9781037416095",
+        "imageReferenceUrl": "https://www.harryhartog.com.au/cdn/shop/files/before-the-coffee-gets-cold_5b1_5d.jpg?v=1795729039&width=1200",
+        "provider": "Harry Hartog",
+        "displayPermission": "unverified"
+      }
+    }
+  ]
+}
