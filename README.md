@@ -2,13 +2,15 @@
 
 A virtual bookshop and library where curiosity becomes an explorable place.
 
-**Current repository status (2026-11-02):** early concept, original narrative content, and environment art direction. This repository does **not** yet contain a playable game or a Steam build.
+## Web prototype
 
-## The first playable experience
+From the repository root, run `python -m http.server 8000` and open <http://localhost:8000>. The reader has five original fictional volumes with opening passages, marginalia and related reading threads. Notes can be saved to this browser or downloaded as Markdown.
 
-Enter a recognizable, human-scale bookshop at blue hour. Discover books through shelves and covers. Pick up an item and read an available, rights-permitted passage or a clearly fictional demo text. Select a phrase to unfold marginalia and a deeper thread of ideas. Save the thought as Markdown. Switch between Explore, Study, Research and Quiet modes without losing your place.
+The real-world directory links nine City of Sydney libraries to their official branch pages and shared catalogue, and Kinokuniya Sydney to its bookshop site. The U.S. directory contains 16,823 public library buildings across 56 jurisdictions, with address-based map links. Stock, borrowing and current hours are handled by the venue. The directory does not imply a partnership or inventory integration.
 
-The first version is **entirely virtual and simulated**, with no live bookshop inventory or real-world space synchronization. A future Sydney bookshop integration is an aspiration, not an implemented feature.
+### Refresh the U.S. directory
+
+Download the FY 2024 CSV archive from the [IMLS Public Libraries Survey](https://www.imls.gov/research-evaluation/surveys/public-libraries-survey-pls) and run `python scripts/import-places.py pls_fy2024_csv.zip`. The importer retains central and branch outlets with street-address fields, excluding temporary closures reported in the survey. It uses survey outlet IDs and generates one file per jurisdiction plus a count index. The snapshot reflects the reporting period and individual venues can change.
 
 ## Materials
 
