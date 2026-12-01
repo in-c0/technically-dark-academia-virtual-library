@@ -9,6 +9,9 @@ A virtual bookshop and library where curiosity becomes an explorable place.
 - [Product experience vision (original conversation design)](docs/PRODUCT_EXPERIENCE_VISION_2026-12-02.md)
 - [Real-world experiences, spatial composition and arrival routing](docs/REAL_WORLD_SPACES_AND_ARRIVAL.md) — current proposed acceptance criteria, venue capability ladder, and first-visit/resume rules.
 
+- [Experience import, expansion & arrival engine](docs/EXPERIENCE_IMPORT_EXPANSION_ARRIVAL.md) — consolidated subsequent design; spatial experience ladder, real-world expansion, five arrival modes and content composition.
+- [Global Virtual Venue Network](docs/GLOBAL_VIRTUAL_VENUE_NETWORK.md) — **required CareerUniverse interactive-globe reference**, verified virtual-venue eligibility, interactions and acceptance criteria.
+
 The existing prototype description below is not evidence that these new requirements are implemented.
 
 ## Web prototype
@@ -43,7 +46,7 @@ Download the FY 2024 CSV archive from the [IMLS Public Libraries Survey](https:/
 
 ## For implementers
 
-Begin with the interaction vertical slice and the existing seed JSON. Keep content loading engine-agnostic and schema versioned. Do not treat the concept illustration as measured architecture or a finished 3D model.
+Start with P0 in the current product-direction documents above: genuine contemporary books, dated editorial sources, diverse current research and actual browsing/arrival verification. The existing seed JSON is a fictional interaction fixture only. Follow with the Global Virtual Venue Network using the actual CareerUniverse reference; do not treat directory entries as visitable environments. Keep content loading engine-agnostic and schema versioned. Do not treat the concept illustration as measured architecture or a finished 3D model.
 
 ## Rights
 
