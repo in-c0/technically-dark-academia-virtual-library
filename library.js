@@ -162,7 +162,7 @@ async function loadPlaces() {
     places = cache.get(selected);
     placeState = 'ready';
     if (selected === 'SYD') {
-      placeSource.append('Sources · ', link('City of Sydney', 'https://www.cityofsydney.nsw.gov.au/libraries'), ' and ', link('Kinokuniya', 'https://kinokuniya.com.au/books/'));
+      placeSource.append('Sources · ', link('City of Sydney', 'https://www.cityofsydney.nsw.gov.au/libraries'), ' and ', link('Kinokuniya', 'https://kinokuniya.com.au/'));
     } else {
       placeSource.append(`Directory of ${usTotal.toLocaleString('en-US')} U.S. public library locations · `, link('IMLS FY 2024 survey', source), '. Check the venue for current hours and services.');
     }
