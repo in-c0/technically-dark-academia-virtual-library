@@ -2,8 +2,9 @@
 # Cloudflare Pages build (Git integration). Pulls fresh shelves, then copies the static site to dist/.
 # If the data pull fails or collapses, scripts/build-data.mjs keeps the committed snapshot.
 set -euo pipefail
-node scripts/build-data.mjs || echo "data refresh skipped; using committed snapshot"
-node scripts/build-data3.mjs || echo "v3 data refresh skipped; using committed data/v3.json"
+# Each data step has a hard wall-clock cap so the Pages build (20 min limit) always finishes with the committed data.
+timeout 420 node scripts/build-data.mjs || echo "data refresh skipped; using committed snapshot"
+TDA_V3_BUDGET_MS=300000 timeout 400 node scripts/build-data3.mjs || echo "v3 data refresh skipped; using committed data/v3.json"
 # 1) the source-led directory app (bookstore/library directories, My study) → /classic/
 rm -rf dist dist-classic
 npm ci --no-audit --no-fund --silent && node scripts/build-site.mjs && mv dist dist-classic

@@ -19,7 +19,15 @@ const contact = process.env.TDA_CONTACT || "";
 const t0 = Date.now(); const tick = process.env.CF_PAGES ? null : setInterval(() => console.log("…", Math.round((Date.now() - t0) / 1000) + "s", JSON.stringify(F.stats)), 20000); tick?.unref();
 const [L, W] = await Promise.all([collectLiving3(F, snap, { contact, log: (m) => console.log(m), extraSubjects }), collectWing3(F, { wings: WINGS, questions, contact })]);
 clearTimeout(timer);
-const papers = { ...L.papers, ...W.papers };
+const all = { ...L.papers, ...W.papers };
+// ship only papers something on screen refers to
+const used = new Set();
+for (const t of Object.values(L.topics)) for (const k of ["history", "evidence", "latest", "other"]) t[k].forEach((x) => used.add(x));
+for (const q of W.questions) [...q.landmark, ...q.recent, ...q.reviews].forEach((x) => used.add(x));
+for (const d of Object.values(W.debates).flat()) { used.add(d.target); d.replies.forEach((x) => used.add(x)); }
+Object.values(W.cross).flat().forEach((x) => used.add(x));
+W.tree?.branches.forEach((b) => b.leaves.forEach((l) => l.papers.forEach((x) => used.add(x))));
+const papers = Object.fromEntries([...used].filter((id) => all[id]).map((id) => [id, all[id]]));
 // keep subjects the v3 pass fetched for books (Living Shelf labels need them)
 const subj = {}; for (const id of Object.keys(L.livingBooks3)) subj[id] = (snap.books[id]?.subj || []).slice(0, 6);
 const out = { schema: 3, generatedAt: new Date().toISOString(), tookMs: Date.now() - t0, sources: Object.entries(F.stats).map(([id, s]) => ({ id, ...s })),
