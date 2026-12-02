@@ -30,5 +30,5 @@ NYT Books API: no key in INFRA.md → real US bestseller lists are not shown; th
 ## Not built yet (honest list)
 - Cinematic video arrival (Higgsfield video = 15 credits; balance 7.75 on a free plan → needs a top-up, which is a purchase).
 - Active debates / Open problems / Cross-disciplinary shelves; time travel; personal study room; social reading.
-- AI librarian (owner decision pending: open-weight vs rule-based).
+- AI librarian: owner chose **rule-based first** (2026-12-02): requests like "start from the basics", "only what I can read now", "what changed in 3 years" rearrange shelves through fixed queries; no LLM, no Claude/ChatGPT API. Not built yet.
 - Embedded tours (every venue opens its own official tour in a new tab).
