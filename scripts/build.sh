@@ -3,7 +3,13 @@
 # If the data pull fails or collapses, scripts/build-data.mjs keeps the committed snapshot.
 set -euo pipefail
 node scripts/build-data.mjs || echo "data refresh skipped; using committed snapshot"
-rm -rf dist && mkdir -p dist/assets
-cp index.html app.css app.js hero.js world.js _headers dist/ 2>/dev/null || cp index.html app.css app.js hero.js world.js dist/
-cp -r data dist/ && cp -r assets/env dist/assets/ && cp -r content dist/ && cp -r legacy dist/
+# 1) the source-led directory app (bookstore/library directories, My study) → /classic/
+rm -rf dist dist-classic
+npm ci --no-audit --no-fund --silent && node scripts/build-site.mjs && mv dist dist-classic
+sed -i 's#<base href="/">#<base href="/classic/">#' dist-classic/index.html
+# 2) v2 at the root
+mkdir -p dist/assets
+cp index.html app.css app.js hero.js world.js _headers dist/
+cp -r data dist/ && cp -r assets/env dist/assets/ && cp -r content dist/
+mv dist-classic dist/classic
 echo "built dist/ with $(du -sh dist | cut -f1)"

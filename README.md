@@ -22,9 +22,9 @@ Live: https://tda-virtual-library.pages.dev · spec and status: [docs/V2_SPEC.md
 - **Book Hall / Research Wing / Living World** in one screen (`app.js`, `world.js`); every book and paper opens a Living Shelf.
 - **Data:** `scripts/build-data.mjs` (shared collector `lib/collect.mjs`) pulls Open Library + OpenAlex into `data/snapshot.json` and `data/living.json` on every Pages build. Worker `tda-refresh` (`worker/`, cron 19:17 UTC) triggers a fresh production build daily. A collapsed pull keeps the committed snapshot.
 - **Check:** `python3 -m http.server 8811` then `python3 scripts/judge.py http://localhost:8811/` (3 viewports, recounts, covers, Living Shelf, globe, deep links, console).
-- The previous fixture prototype lives in `legacy/`.
+- The source-led directory app built earlier today (U.S./France library & bookshop directories, My study) is served at `/classic/`, built by `scripts/build-site.mjs` inside `scripts/build.sh`.
 
-## Web prototype (legacy/)
+## Directory app (/classic/)
 
 From the repository root, run `python -m http.server 8000` and open <http://localhost:8000>. The reader has five original fictional volumes with opening passages, marginalia and related reading threads. Notes can be saved to this browser or downloaded as Markdown.
 
@@ -61,3 +61,9 @@ Start with P0 in the current product-direction documents above: genuine contempo
 ## Rights
 
 Original writing and generated concept imagery are provided here as in-progress project materials. No open-source licence or broad reuse permission is implied by their presence in a public repository; the owner will determine publishing and reuse terms.
+
+## Runnable experience and data refresh
+
+`npm ci && npm run build` creates `dist/`. Run the site locally with `npm run dev`. `npm run verify` validates the current source-linked catalog, research discovery sample, virtual-tour set, and address-directory totals. `python3 scripts/refresh-research.py` refreshes a small OpenAlex discovery sample; review it before publication.
+
+The implementation snapshot and explicit target gaps are in [docs/IMPLEMENTATION_STATUS_2026-12-02.md](docs/IMPLEMENTATION_STATUS_2026-12-02.md). The current collection contains 19 chart-backed editions, 41 research records in ten topic areas, seven verified library tours, and 16,823 separate U.S. public-library address records. These are data counts, not user, return-rate or sales outcomes.

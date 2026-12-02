@@ -109,7 +109,7 @@ function renderResearch() {
 async function renderWorld() {
   $("#rail").innerHTML = `<h3>Living World</h3><button aria-current="true">Virtual visits</button>`;
   $("#stage").innerHTML = `<div class="world"><div class="globebox"><canvas id="globe"></canvas></div><div class="venues" id="venues"><p class="empty">Loading verified venues…</p></div></div>`;
-  $("#foot").innerHTML = `Venue tours: each listed only after its official tour page was checked · globe adapted from Career Universe`;
+  $("#foot").innerHTML = `Venue tours: each listed only after its official tour page was checked · globe adapted from Career Universe · <a href="classic/#living-world">Library &amp; bookshop directories (U.S., France, Sydney)</a>`;
   try { const m = await import("./world.js"); await m.mountWorld($("#globe"), $("#venues")); } catch (e) { console.warn(e); $("#venues").innerHTML = `<p class="empty">The globe could not start on this device. The venue list still works.</p>`; }
 }
 function wireCards(root = document) {

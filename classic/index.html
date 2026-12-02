@@ -1,0 +1,186 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <base href="/">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Enter a living library of real books, current research and real library spaces you can visit online.">
+  <meta name="theme-color" content="#171713">
+  <meta property="og:title" content="Technically Dark Academia · Virtual Library">
+  <meta property="og:description" content="A living library of human knowledge, from the book hall to the research frontier and real library tours.">
+  <meta property="og:type" content="website">
+  <title>Technically Dark Academia · Virtual Library</title>
+  <link rel="preconnect" href="https://api.openalex.org">
+  <link rel="stylesheet" href="library.css">
+  <script type="module" src="library.js"></script>
+</head>
+<body>
+  <a class="skip-link" href="#book-hall">Skip to the book hall</a>
+  <header class="masthead">
+    <a class="wordmark" href="#entrance" aria-label="TDA Virtual Library home">
+      <span class="mark" aria-hidden="true">T</span>
+      <span>Technically Dark Academia<small>Virtual Library</small></span>
+    </a>
+    <nav aria-label="Main navigation">
+      <a href="#book-hall">Book hall</a>
+      <a href="#research-wing">Research wing</a>
+      <a href="#living-world">Living world</a>
+      <a href="#personal-study">My study <span id="saved-count" class="count-badge">0</span></a>
+    </nav>
+    <button id="share-library" class="button button-small button-quiet" type="button">Share this library</button>
+  </header>
+
+  <main id="entrance">
+    <section class="entrance" aria-labelledby="entrance-title">
+      <div class="entrance-image" aria-hidden="true"></div>
+      <div class="entrance-shade" aria-hidden="true"></div>
+      <div class="entrance-content">
+        <p class="eyebrow"><span class="live-dot"></span> A library that opens onto the world</p>
+        <h1 id="entrance-title">Knowledge has<br>more than one door.</h1>
+        <p class="entrance-copy">Step into contemporary books, new research and real libraries whose doors stay open online.</p>
+        <div class="entrance-actions">
+          <a class="button" href="#book-hall">Enter the book hall <span aria-hidden="true">↗</span></a>
+          <a class="text-link" href="#living-world">Find a real library tour <span aria-hidden="true">↓</span></a>
+        </div>
+        <div class="entrance-stats" aria-live="polite">
+          <div><strong id="book-total">—</strong><span>books with chart evidence</span></div>
+          <div><strong id="paper-total">—</strong><span>recent open-access records</span></div>
+          <div><strong id="tour-total">—</strong><span>verified virtual visits</span></div>
+        </div>
+      </div>
+      <p class="image-credit">Visual direction: TDA Grand Bookshop concept art</p>
+    </section>
+
+    <section class="welcome-band" aria-label="How to use the library">
+      <div><span class="ornament">I</span><p><strong>Start anywhere.</strong> The front tables are already set; search is optional.</p></div>
+      <div><span class="ornament">II</span><p><strong>Follow the evidence.</strong> Each record keeps its source and access route.</p></div>
+      <div><span class="ornament">III</span><p><strong>Leave a trail.</strong> Save books on this device and share a shelf link.</p></div>
+    </section>
+
+    <section id="book-hall" class="section book-hall" aria-labelledby="book-hall-title">
+      <div class="section-heading">
+        <div>
+          <p class="eyebrow">The Grand Entrance · Australia</p>
+          <h2 id="book-hall-title">On the front table</h2>
+          <p class="section-intro">Current titles found across Australian bookseller and publisher charts. This is an editorial selection, not a single retailer's live rank.</p>
+        </div>
+        <div class="heading-tools">
+          <label class="search-box"><span class="visually-hidden">Search books and research</span><span aria-hidden="true">⌕</span><input id="catalogue-search" type="search" placeholder="Search this library" autocomplete="off"></label>
+          <a class="text-link" href="#research-wing">Walk to the Research Wing <span aria-hidden="true">↗</span></a>
+        </div>
+      </div>
+      <div class="shelf-meta">
+        <span id="book-source-note">Loading dated chart evidence…</span>
+        <span class="status-note"><span class="status-dot"></span> Edition purchase links are checked separately</span>
+      </div>
+      <div id="books" class="book-grid" aria-live="polite"><p class="loading">Opening the shelves…</p></div>
+      <div class="section-end"><button id="show-all-books" class="button button-outline" type="button" hidden>Show all books</button><span id="book-result-count" class="muted"></span></div>
+      <div id="book-detail" class="detail-panel" hidden aria-live="polite"></div>
+    </section>
+
+    <section id="research-wing" class="research-section" aria-labelledby="research-title">
+      <div class="section section-inner">
+        <div class="section-heading">
+          <div>
+            <p class="eyebrow">New Arrivals · Research Wing</p>
+            <h2 id="research-title">The edge of what we know</h2>
+            <p class="section-intro">Recent work from ten fields. Explore the records, follow a DOI or open the repository copy. Recency and citations describe the record; neither is a quality verdict.</p>
+          </div>
+          <div class="research-stamp"><span>Retrieved</span><strong id="research-date">—</strong><small>OpenAlex Works API</small></div>
+        </div>
+        <div id="discipline-filters" class="discipline-filters" aria-label="Filter research by discipline"></div>
+        <div id="research-status" class="shelf-meta" aria-live="polite"></div>
+        <div id="research-list" class="research-grid" aria-live="polite"><p class="loading">Opening the research wing…</p></div>
+        <div class="section-end"><button id="show-all-research" class="button button-outline" type="button" hidden>Show all research records</button></div>
+        <p class="source-footnote">OpenAlex supplies bibliographic metadata and reports an open-access location. Check each source page for the copy's access and reuse terms. This discovery sample is not an assessment of research quality.</p>
+      </div>
+    </section>
+
+    <section id="living-world" class="section world-section" aria-labelledby="world-title">
+      <div class="section-heading">
+        <div>
+          <p class="eyebrow">The Living World · Real places</p>
+          <h2 id="world-title">Walk into a library from here</h2>
+          <p class="section-intro">Turn the Earth to find an actual library with a source-linked virtual tour. Select a marker or use the searchable list; tours open on their official or authorized host.</p>
+        </div>
+        <div class="world-proof"><strong id="world-count">0</strong><span>verified tours<br><small>address directory counted separately</small></span><button id="atlas-view-toggle" class="button button-small button-outline mobile-atlas-toggle" type="button" aria-pressed="false">Show places</button></div>
+      </div>
+      <div class="world-explorer">
+        <div class="globe-panel">
+          <div class="globe-topline"><span><span class="status-dot"></span> Global Library Network</span></div>
+          <div class="globe-wrap">
+            <canvas id="earth-canvas" tabindex="0" aria-label="Interactive Earth. Drag or use arrow keys to rotate. Select a marker to inspect that library."></canvas>
+            <div class="globe-controls" aria-label="Globe controls">
+              <button type="button" data-globe="zoom-in" aria-label="Zoom in">+</button>
+              <button type="button" data-globe="zoom-out" aria-label="Zoom out">−</button>
+              <button type="button" data-globe="reset" aria-label="Reset globe view">◎</button>
+            </div>
+          </div>
+          <div id="globe-summary" class="globe-caption">Drag to rotate · Scroll or use + / − to zoom · The list below mirrors the markers.</div>
+        </div>
+        <aside class="venue-panel" aria-label="Verified virtual visits">
+          <label class="visually-hidden" for="tour-search">Search virtual visits</label><input id="tour-search" class="venue-search" type="search" placeholder="Search venue or city">
+          <div class="venue-list-heading"><span>Available to visit</span><span id="venue-result-count">0</span></div>
+          <div id="venue-list" class="venue-list" aria-live="polite"><p class="loading">Checking verified tours…</p></div>
+          <div id="venue-detail" class="venue-detail" hidden></div>
+        </aside>
+      </div>
+      <div class="directory-note"><span class="directory-icon" aria-hidden="true">⌖</span><p><strong>Place discovery is separate from virtual visits.</strong> Bookshop listings, library addresses and verified virtual tours are distinct datasets. A listing does not imply stock, a partnership or a virtual tour.</p><a href="#directory">Browse places</a></div>
+    </section>
+
+    <section id="directory" class="directory-section">
+      <div class="section">
+        <div class="section-heading">
+          <div><p class="eyebrow">The world beyond the tour</p><h2>Find a real place to read</h2><p class="section-intro">Search Sydney libraries and bookshops, source-listed French bookshops, or the separate IMLS FY 2024 U.S. public-library directory. A listing may be stale, and a shop website is only a route to ask or check; neither confirms current operation or stock.</p></div>
+          <div class="directory-total"><strong id="directory-total">—</strong><span>U.S. library addresses<br><small>56 jurisdictions · FY 2024</small></span></div>
+        </div>
+        <form id="place-search" class="place-search">
+          <label>Region<select id="region"><option value="SYD">Sydney, Australia</option><option value="FR">France · 4,025 mapped bookshops</option><option value="FRMC">France · 3,173 Ministry index (separate)</option></select></label>
+          <label>Find a place<input type="search" id="query" placeholder="Name, suburb, or postcode" autocomplete="off"></label>
+        </form>
+        <div id="place-type-filters" class="discipline-filters" role="group" aria-label="Filter places by type"></div>
+        <p id="place-status" class="muted" role="status"></p>
+        <ul id="places-list" class="place-grid"></ul>
+        <button id="more-places" class="button button-outline" type="button" hidden>Show more places</button>
+        <p id="place-source" class="source-footnote"></p>
+      </div>
+    </section>
+
+    <section id="personal-study" class="section personal-section" aria-labelledby="personal-title">
+      <div class="personal-copy">
+        <p class="eyebrow">Personal Study</p>
+        <h2 id="personal-title">A room that remembers what caught your eye.</h2>
+        <p>Keep books and papers here, add a private note, and share this shelf as a link. Saved items and notes stay in this browser; account sign-in and cross-device sync are not connected yet.</p>
+        <div class="personal-actions"><button id="share-shelf" class="button" type="button">Share my shelf</button><button id="clear-shelf" class="button button-quiet" type="button">Clear saved items</button></div>
+        <p id="personal-status" class="form-status" role="status"></p>
+      </div>
+      <div class="personal-shelf">
+        <div class="personal-shelf-head"><span>YOUR SHELF</span><span id="personal-count">0 works</span></div>
+        <div id="personal-list" class="personal-list"><p class="empty-state">Your saved books and papers will gather here.</p></div>
+        <label for="private-note" class="note-label">A note for your next visit</label>
+        <textarea id="private-note" rows="3" placeholder="Keep a question or reading thread…"></textarea>
+        <p class="private-note-hint">Private to this device. Notes are never sent with analytics.</p>
+      </div>
+    </section>
+
+    <section class="delivery-note" aria-label="Current data coverage">
+      <div class="section delivery-inner">
+        <span class="delivery-mark" aria-hidden="true">✦</span>
+        <div><p class="eyebrow">A living collection, built in the open</p><p><strong>Coverage grows only when source links and rights are verified.</strong> The current Australian chart sample is small; book jackets without display permission are not reproduced. The public-library address set is not a virtual-tour count.</p></div>
+        <a href="docs/IMPLEMENTATION_STATUS_2026-12-02.md">See data and feature status <span aria-hidden="true">↗</span></a>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <a class="wordmark" href="#entrance"><span class="mark" aria-hidden="true">T</span><span>Technically Dark Academia<small>Virtual Library</small></span></a>
+    <div class="footer-links"><a href="#book-hall">Book Hall</a><a href="#research-wing">Research</a><a href="#living-world">Real places</a><button id="privacy-settings" type="button">Privacy settings</button></div>
+    <p>Real books · real research · real places</p>
+  </footer>
+
+  <dialog id="analytics-consent" class="consent-dialog" aria-labelledby="consent-title">
+    <div class="consent-content"><p class="eyebrow">Your choice</p><h2 id="consent-title">Help us learn what is useful.</h2><p>Optional anonymous analytics help measure which shelves people open, save, share and revisit. We do not send your notes, searches, email or book titles to analytics. Your saved shelf works without analytics.</p><div class="consent-actions"><button id="accept-analytics" class="button" type="button">Allow anonymous analytics</button><button id="reject-analytics" class="button button-outline" type="button">Essential only</button></div><p class="private-note-hint">Change this choice any time in Privacy settings.</p></div>
+  </dialog>
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+</body>
+</html>
