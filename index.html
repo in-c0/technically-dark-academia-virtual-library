@@ -125,19 +125,20 @@
           <div id="venue-detail" class="venue-detail" hidden></div>
         </aside>
       </div>
-      <div class="directory-note"><span class="directory-icon" aria-hidden="true">⌖</span><p><strong>Discovery directory is a different layer.</strong> A venue address or catalogue URL does not mean it has a virtual tour. U.S. public-library branch records are available as a separate directory; those locations are not counted in the map above.</p><a href="#directory">Browse place directory</a></div>
+      <div class="directory-note"><span class="directory-icon" aria-hidden="true">⌖</span><p><strong>Place discovery is separate from virtual visits.</strong> Bookshop listings, library addresses and verified virtual tours are distinct datasets. A listing does not imply stock, a partnership or a virtual tour.</p><a href="#directory">Browse places</a></div>
     </section>
 
     <section id="directory" class="directory-section">
       <div class="section">
         <div class="section-heading">
-          <div><p class="eyebrow">The world beyond the tour</p><h2>Find a real place to read</h2><p class="section-intro">Search the Sydney starting set and the IMLS FY 2024 U.S. public-library directory. These are discovery links, not live holdings or partnerships.</p></div>
-          <div class="directory-total"><strong id="directory-total">—</strong><span>U.S. library addresses<br><small>56 jurisdictions · FY 2024 source</small></span></div>
+          <div><p class="eyebrow">The world beyond the tour</p><h2>Find a real place to read</h2><p class="section-intro">Search Sydney libraries and bookshops, source-listed French bookshops, or the separate IMLS FY 2024 U.S. public-library directory. A listing may be stale, and a shop website is only a route to ask or check; neither confirms current operation or stock.</p></div>
+          <div class="directory-total"><strong id="directory-total">—</strong><span>U.S. library addresses<br><small>56 jurisdictions · FY 2024</small></span></div>
         </div>
         <form id="place-search" class="place-search">
-          <label>Region<select id="region"><option value="SYD">Sydney, Australia</option></select></label>
+          <label>Region<select id="region"><option value="SYD">Sydney, Australia</option><option value="FR">France · 4,025 mapped bookshops</option><option value="FRMC">France · 3,173 Ministry index (separate)</option></select></label>
           <label>Find a place<input type="search" id="query" placeholder="Name, suburb, or postcode" autocomplete="off"></label>
         </form>
+        <div id="place-type-filters" class="discipline-filters" role="group" aria-label="Filter places by type"></div>
         <p id="place-status" class="muted" role="status"></p>
         <ul id="places-list" class="place-grid"></ul>
         <button id="more-places" class="button button-outline" type="button" hidden>Show more places</button>

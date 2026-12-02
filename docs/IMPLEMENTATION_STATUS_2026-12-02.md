@@ -10,6 +10,8 @@ This is an implementation snapshot, not a claim that the launch targets have bee
 - Seven source-linked 360° virtual library visits, six in California and one in Qatar. Links open on the official or tour-host page; this site does not claim embedding rights or a partnership.
 - A globe drawn from the open `world-atlas` Natural Earth boundaries, with drag, keyboard rotation, zoom, selectable venue markers, and a searchable list. The globe lists only the seven tour-verified venues.
 - A separate place directory: 16,823 U.S. public-library address records across 56 jurisdictions plus a small Sydney starting set. Addresses do not represent tour availability, current holdings, or commercial purchase routes.
+- A searchable directory also includes 4,025 mapped French bookshop records from an OSM-derived magOSM snapshot (1,880 list a syntactically valid website URL), 3,173 normalized Ministry of Culture records kept as an overlapping but separate index, and seven additional Sydney bookshop branches. Venue-specific OSM map links are included. Listed websites do not guarantee an active shop, inventory, or online checkout.
+- Book details can hand off an ISBN to a participating French booksellers' search portal. The portal handles stock and ordering; this does not prove branch-level availability. Australian edition routes remain the retailer/publisher links on each record.
 - Device-local saved books and papers, a device-local private note, and share links that let another visitor save a copy of a shared shelf.
 - Optional, consent-gated PostHog product analytics. The implementation is designed not to send user notes, search text, email, or item titles. Events include anonymous visits, item saves/opens, venue tours, purchase-link clicks, and share actions. The project uses the existing shared PostHog project and records `product=tda`.
 - A reproducible production bundle, source-data checks, and browser E2E runner.
@@ -19,7 +21,8 @@ This is an implementation snapshot, not a claim that the launch targets have bee
 | Target or feature | Current state |
 |---|---|
 | 50,000 verified bestseller editions | 19 chart-backed editions in the current snapshot. A larger retailer/industry feed needs a licensed, auditable source and a repeatable import. |
-| 2,000 bookstores with purchase routes | Not reached. The separate U.S. library address directory is not a bookstore or purchase-route count. |
+| 2,000 bookstore locations | 4,025 OSM-mapped `shop=books` records are available. They are source-listed locations, not individually checked for current operation; the mapped dataset's freshness is 1 December 2026. 1,880 carry a website URL, not all manually audited or confirmed as direct sellers. The Ministry index overlaps and is not added. |
+| Purchase path at 2,000 individual shops | Not reached. All 4,025 records have OSM map-object links; 1,880 list websites, only some with ecommerce. The French ISBN portal and exact Australian edition links provide purchase discovery, not verified branch stock. |
 | Real virtual visits | 7 verified library tours. No 2,000-tour source was established. |
 | 10+ academic fields | Ten topic areas have a total of 41 discovery records; the topic labels do not imply expert review or exhaustive coverage. |
 | Real account sign-up and cross-device sync | Not connected. The shelf and note remain on the visitor's device. |
@@ -33,7 +36,8 @@ This is an implementation snapshot, not a claim that the launch targets have bee
 ## Build and refresh
 
 - `npm ci && npm run build` creates the static production output in `dist/`.
-- `npm run verify` checks catalog evidence, purchase-link protocols, research records, verified tour entries, and the separate address-directory total.
+- `npm run verify` checks catalog evidence, purchase-link protocols, research records, verified tour entries, separate U.S. library addresses, and both France bookstore sources and attribution.
+- `npm run refresh:france-bookshops` fetches a new public magOSM WFS extract and rebuilds the French mapped directory and separate Ministry index. Review counts, timestamps and links before publishing; it has not been run against the live WFS during this turn.
 - `npm run judge` runs the local browser E2E script when the host has Playwright and a Chromium browser available. Set `TDA_URL` and `CHROMIUM_PATH` to override its defaults.
 - `python3 scripts/refresh-research.py` retrieves a new small OpenAlex discovery snapshot. Review its subject relevance, source routes, and terms before publication.
 - Analytics are off when the build environment does not provide `POSTHOG_PUBLIC_KEY` and `POSTHOG_API_HOST`; the site remains usable.

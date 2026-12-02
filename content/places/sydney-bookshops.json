@@ -1,0 +1,13 @@
+{
+  "checkedOn": "2026-12-01",
+  "places": [
+    {"id":"au-sydney-abbeys","kind":"bookshop","name":"Abbey’s Bookshop","area":"Sydney CBD","address":"131 York Street, Sydney NSW 2000","websiteUrl":"https://www.abbeys.com.au/","sourceUrl":"https://www.abbeys.com.au/"},
+    {"id":"au-sydney-better-read-newtown","kind":"bookshop","name":"Better Read Than Dead","area":"Newtown","address":"265 King Street, Newtown NSW 2042","websiteUrl":"https://www.betterread.com.au/","sourceUrl":"https://www.betterread.com.au/discount-books/welcome-to-brtd.do"},
+    {"id":"au-sydney-gleebooks-glebe","kind":"bookshop","name":"Gleebooks · Glebe","area":"Glebe","address":"49 Glebe Point Road, Glebe NSW 2037","websiteUrl":"https://gleebooks.com.au/","sourceUrl":"https://gleebooks.com.au/pages/13967-ContactUs"},
+    {"id":"au-sydney-gleebooks-dulwich-hill","kind":"bookshop","name":"Gleebooks · Dulwich Hill","area":"Dulwich Hill","address":"536 Marrickville Road, Dulwich Hill NSW 2203","websiteUrl":"https://gleebooks.com.au/","sourceUrl":"https://gleebooks.com.au/pages/13967-ContactUs"},
+    {"id":"au-sydney-harry-hartog-bondi","kind":"bookshop","name":"Harry Hartog · Bondi Junction","area":"Bondi Junction","address":"Shop 5036, Westfield Bondi Junction, 500 Oxford Street, Bondi Junction NSW 2022","websiteUrl":"https://www.harryhartog.com.au/pages/bookstores/bondi-junction","sourceUrl":"https://www.harryhartog.com.au/pages/bookstores/bondi-junction"},
+    {"id":"au-sydney-harry-hartog-chatswood","kind":"bookshop","name":"Harry Hartog · Chatswood","area":"Chatswood","address":"Shop B-046, Chatswood Chase, 345 Victoria Avenue, Chatswood NSW 2067","websiteUrl":"https://www.harryhartog.com.au/pages/stores","sourceUrl":"https://www.harryhartog.com.au/pages/stores"},
+    {"id":"au-sydney-kinokuniya-cbd","kind":"bookshop","name":"Books Kinokuniya · Sydney CBD","area":"Sydney CBD","address":"Level 2, The Galeries, 500 George Street, Sydney NSW 2000","websiteUrl":"https://kinokuniya.com.au/","sourceUrl":"https://kinokuniya.com.au/pages/gift-guide-2026","sameAsExisting":"Kinokuniya Sydney"},
+    {"id":"au-sydney-kinokuniya-chatswood","kind":"bookshop","name":"Books Kinokuniya · Chatswood","area":"Chatswood","address":"Level 5, Westfield Chatswood, 1 Anderson Street, Chatswood NSW 2067","websiteUrl":"https://kinokuniya.com.au/","sourceUrl":"https://kinokuniya.com.au/pages/gift-guide-2026"}
+  ]
+}
