@@ -1,0 +1,51 @@
+{
+  "schema": 1,
+  "checkedOn": "2026-12-02",
+  "method": "Questions are open problems listed on Wikipedia's 'List of unsolved problems in …' pages (CC BY-SA 4.0), found by web search on 2026-12-02 and reworded as one plain question each. The papers under each question come from OpenAlex at build time; a question being here does not mean the papers settle it.",
+  "license": "Question wording adapted from Wikipedia, CC BY-SA 4.0",
+  "questions": [
+    {"id":"consciousness","wing":"neuro","q":"How does the brain produce conscious experience?","name":"Hard problem of consciousness","search":"neural correlates of consciousness","src":"https://en.wikipedia.org/wiki/List_of_unsolved_problems_in_neuroscience"},
+    {"id":"memory-storage","wing":"neuro","q":"Where and how are memories stored and recalled?","name":"Memory engrams","search":"memory engram storage retrieval","src":"https://en.wikipedia.org/wiki/List_of_unsolved_problems_in_neuroscience"},
+    {"id":"neural-code","wing":"neuro","q":"What is the neural code — how do spikes carry information?","name":"Neural coding","search":"neural coding spike information","src":"https://en.wikipedia.org/wiki/List_of_unsolved_problems_in_neuroscience"},
+    {"id":"sleep","wing":"neuro","q":"What is sleep for?","name":"Function of sleep","search":"function of sleep","src":"https://en.wikipedia.org/wiki/List_of_unsolved_problems_in_biology"},
+    {"id":"p-vs-np","wing":"ai","q":"Can every problem whose answer is quick to check also be solved quickly?","name":"P versus NP","search":"P versus NP problem","src":"https://en.wikipedia.org/wiki/List_of_unsolved_problems_in_computer_science"},
+    {"id":"winograd","wing":"ai","q":"Can machines resolve meaning the way people do (who does 'it' refer to)?","name":"Commonsense reasoning (Winograd schema)","search":"Winograd schema commonsense reasoning","src":"https://en.wikipedia.org/wiki/List_of_unsolved_problems_in_computer_science"},
+    {"id":"generalization","wing":"ai","q":"Why do huge neural networks generalise instead of memorising?","name":"Generalisation in deep learning","search":"generalization deep neural networks overparameterized","src":"https://en.wikipedia.org/wiki/List_of_unsolved_problems_in_computer_science"},
+    {"id":"one-way","wing":"ai","q":"Do one-way functions — the basis of secure cryptography — exist?","name":"One-way functions","search":"one-way functions existence cryptography","src":"https://en.wikipedia.org/wiki/List_of_unsolved_problems_in_computer_science"},
+    {"id":"dark-matter","wing":"physics","q":"What is dark matter made of?","name":"Dark matter","search":"dark matter nature particle","src":"https://en.wikipedia.org/wiki/List_of_unsolved_problems_in_physics"},
+    {"id":"dark-energy","wing":"physics","q":"Why is the universe's expansion accelerating?","name":"Dark energy","search":"dark energy accelerating expansion","src":"https://en.wikipedia.org/wiki/List_of_unsolved_problems_in_physics"},
+    {"id":"quantum-gravity","wing":"physics","q":"How do quantum mechanics and gravity fit together?","name":"Quantum gravity","search":"quantum gravity","src":"https://en.wikipedia.org/wiki/List_of_unsolved_problems_in_physics"},
+    {"id":"hubble-tension","wing":"physics","q":"Why do two ways of measuring the universe's expansion rate disagree?","name":"Hubble tension","search":"Hubble tension","src":"https://en.wikipedia.org/wiki/List_of_unsolved_problems_in_physics"},
+    {"id":"high-tc","wing":"materials","q":"What makes some materials superconduct at high temperature?","name":"High-temperature superconductivity","search":"high-temperature superconductivity mechanism cuprate","src":"https://en.wikipedia.org/wiki/List_of_unsolved_problems_in_physics"},
+    {"id":"glass","wing":"materials","q":"What is the nature of the glass transition?","name":"Glass transition","search":"glass transition nature","src":"https://en.wikipedia.org/wiki/List_of_unsolved_problems_in_physics"},
+    {"id":"turbulence","wing":"materials","q":"Can turbulence be predicted from first principles?","name":"Turbulence","search":"turbulence theory Navier-Stokes","src":"https://en.wikipedia.org/wiki/List_of_unsolved_problems_in_physics"},
+    {"id":"origin-of-life","wing":"life","q":"How did life on Earth begin?","name":"Origin of life","search":"origin of life abiogenesis","src":"https://en.wikipedia.org/wiki/List_of_unsolved_problems_in_biology"},
+    {"id":"ageing","wing":"life","q":"Why do we age, and can it be slowed?","name":"Ageing","search":"biology of aging mechanisms","src":"https://en.wikipedia.org/wiki/List_of_unsolved_problems_in_biology"},
+    {"id":"unknown-proteins","wing":"life","q":"What do the proteins with no known function do?","name":"Proteins of unknown function","search":"proteins of unknown function","src":"https://en.wikipedia.org/wiki/List_of_unsolved_problems_in_biology"},
+    {"id":"sex","wing":"life","q":"Why did sexual reproduction evolve and persist?","name":"Evolution of sex","search":"evolution of sexual reproduction maintenance","src":"https://en.wikipedia.org/wiki/List_of_unsolved_problems_in_biology"},
+    {"id":"riemann","wing":"math","q":"Where do the zeros of the Riemann zeta function lie?","name":"Riemann hypothesis","search":"Riemann hypothesis zeta zeros","src":"https://en.wikipedia.org/wiki/List_of_unsolved_problems_in_mathematics"},
+    {"id":"navier-stokes","wing":"math","q":"Do smooth solutions to the equations of fluid flow always exist?","name":"Navier–Stokes existence and smoothness","search":"Navier-Stokes existence smoothness","src":"https://en.wikipedia.org/wiki/List_of_unsolved_problems_in_mathematics"},
+    {"id":"twin-primes","wing":"math","q":"Are there infinitely many pairs of primes two apart?","name":"Twin prime conjecture","search":"twin prime conjecture bounded gaps","src":"https://en.wikipedia.org/wiki/List_of_unsolved_problems_in_mathematics"},
+    {"id":"alzheimers","wing":"medicine","q":"What causes Alzheimer's disease?","name":"Cause of Alzheimer's","search":"Alzheimer's disease cause amyloid hypothesis","src":"https://en.wikipedia.org/wiki/List_of_unsolved_problems_in_medicine"},
+    {"id":"placebo","wing":"medicine","q":"How does the placebo effect work?","name":"Placebo effect","search":"placebo effect mechanism","src":"https://en.wikipedia.org/wiki/List_of_unsolved_problems_in_medicine"},
+    {"id":"long-covid","wing":"medicine","q":"What drives long COVID?","name":"Long COVID","search":"long COVID mechanisms","src":"https://en.wikipedia.org/wiki/List_of_unsolved_problems_in_medicine"},
+    {"id":"climate-sensitivity","wing":"earth","q":"How much will Earth warm if CO₂ doubles?","name":"Climate sensitivity","search":"equilibrium climate sensitivity","src":"https://en.wikipedia.org/wiki/List_of_unsolved_problems_in_geoscience"},
+    {"id":"earthquake-prediction","wing":"earth","q":"Can earthquakes be predicted?","name":"Earthquake prediction","search":"earthquake prediction","src":"https://en.wikipedia.org/wiki/List_of_unsolved_problems_in_geoscience"},
+    {"id":"plate-tectonics-origin","wing":"earth","q":"When and how did plate tectonics begin?","name":"Onset of plate tectonics","search":"onset of plate tectonics early Earth","src":"https://en.wikipedia.org/wiki/List_of_unsolved_problems_in_geoscience"},
+    {"id":"equity-premium","wing":"society","q":"Why have stocks paid so much more than safe bonds?","name":"Equity premium puzzle","search":"equity premium puzzle","src":"https://en.wikipedia.org/wiki/List_of_unsolved_problems_in_economics"},
+    {"id":"productivity-paradox","wing":"society","q":"Why doesn't new technology show up in productivity figures?","name":"Productivity paradox","search":"productivity paradox information technology","src":"https://en.wikipedia.org/wiki/List_of_unsolved_problems_in_economics"},
+    {"id":"language-origin","wing":"humanities","q":"How did human language begin?","name":"Origin of language","search":"origin of language evolution","src":"https://en.wikipedia.org/wiki/List_of_unsolved_problems_in_linguistics"},
+    {"id":"free-will","wing":"humanities","q":"Do we have free will?","name":"Free will","search":"free will","src":"https://en.wikipedia.org/wiki/List_of_unsolved_problems_in_philosophy"},
+    {"id":"mind-body","wing":"humanities","q":"How does the mind relate to the body?","name":"Mind–body problem","search":"mind-body problem","src":"https://en.wikipedia.org/wiki/List_of_unsolved_problems_in_philosophy"}
+  ],
+  "tree": {
+    "id": "intelligence",
+    "q": "What is intelligence?",
+    "note": "Authored by TDA from PRODUCT_EXPERIENCE_VISION §5; every leaf is resolved to real OpenAlex works and Open Library books at build time.",
+    "branches": [
+      {"name":"Biology — brains and life","leaves":[{"name":"Evolution of nervous systems","search":"evolution of nervous systems"},{"name":"Collective intelligence","search":"collective intelligence animal groups"}]},
+      {"name":"Computer science — artificial intelligence","leaves":[{"name":"Learning algorithms","search":"deep learning representation learning"},{"name":"Reasoning and world models","search":"world models reasoning planning"}]},
+      {"name":"Philosophy — mind and meaning","leaves":[{"name":"Consciousness and subjectivity","search":"consciousness subjective experience philosophy"},{"name":"Understanding and meaning","search":"symbol grounding understanding meaning"}]}
+    ]
+  }
+}

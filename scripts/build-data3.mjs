@@ -1,0 +1,33 @@
+// V3 data: Living Shelf lanes for every shelf book + the question-led Research Wing.
+// Reads the V2 snapshot (data/snapshot.json + data/living.json) and writes data/v3.json.
+// Same rule as V2: if the pull collapses, the committed data/v3.json stays.
+import { readFile, writeFile } from "node:fs/promises";
+import { makeFetcher, WINGS } from "../lib/collect.mjs";
+import { collectLiving3, collectWing3 } from "../lib/living3.mjs";
+
+const core = JSON.parse(await readFile("data/snapshot.json", "utf8"));
+const living = JSON.parse(await readFile("data/living.json", "utf8"));
+const questions = JSON.parse(await readFile("content/research/questions.json", "utf8"));
+const auSubj = JSON.parse(await readFile("content/catalogue/au-subjects-2026-12-02.json", "utf8"));
+const extraSubjects = Object.fromEntries(Object.entries(auSubj.books).map(([k, v]) => ["au-" + k, v.subjects]));
+let prev = null; try { prev = JSON.parse(await readFile("data/v3.json", "utf8")); } catch {}
+const snap = { ...core, books: { ...living.books, ...core.books } };
+const logs = [];
+const timer = setTimeout(() => { console.error("v3 data timed out; keeping committed data/v3.json"); process.exit(0); }, (Number(process.env.TDA_V3_BUDGET_MS) || 7 * 60e3) + 60e3);
+const F = makeFetcher({ log: (m) => (logs.push(m), /^429/.test(m) && logs.filter((x)=>/^429/.test(x)).length<4 && console.log(m)), concurrency: 6, perSource: { openalex: 4, "openalex-topic": 2 }, deadline: Date.now() + (Number(process.env.TDA_V3_BUDGET_MS) || 7 * 60e3) });
+const contact = process.env.TDA_CONTACT || "";
+const t0 = Date.now(); const tick = process.env.CF_PAGES ? null : setInterval(() => console.log("…", Math.round((Date.now() - t0) / 1000) + "s", JSON.stringify(F.stats)), 20000); tick?.unref();
+const [L, W] = await Promise.all([collectLiving3(F, snap, { contact, log: (m) => console.log(m), extraSubjects }), collectWing3(F, { wings: WINGS, questions, contact })]);
+clearTimeout(timer);
+const papers = { ...L.papers, ...W.papers };
+// keep subjects the v3 pass fetched for books (Living Shelf labels need them)
+const subj = {}; for (const id of Object.keys(L.livingBooks3)) subj[id] = (snap.books[id]?.subj || []).slice(0, 6);
+const out = { schema: 3, generatedAt: new Date().toISOString(), tookMs: Date.now() - t0, sources: Object.entries(F.stats).map(([id, s]) => ({ id, ...s })),
+  questionsMeta: { checkedOn: questions.checkedOn, method: questions.method, license: questions.license },
+  topics: L.topics, auSubjects: auSubj, livingBooks3: L.livingBooks3, subj, questions: W.questions, debates: W.debates, cross: W.cross, tree: W.tree, papers };
+const shelfN = new Set(core.shelves.flatMap((s) => s.items)).size;
+const cov = Object.keys(out.livingBooks3).length;
+console.log(JSON.stringify({ shelfBooks: shelfN, living: cov, own: Object.values(out.livingBooks3).filter((x) => x.own).length, topics: Object.keys(out.topics).length, papers: Object.keys(papers).length, questions: out.questions.length, debates: Object.values(out.debates).flat().length, cross: Object.values(out.cross).flat().length, tookMs: out.tookMs, sources: out.sources, fails: logs.length }));
+if (prev && (cov < Object.keys(prev.livingBooks3 || {}).length * 0.6 || Object.keys(papers).length < Object.keys(prev.papers || {}).length * 0.4)) { console.error("sanity guard: keeping committed data/v3.json"); process.exit(0); }
+await writeFile("data/v3.json", JSON.stringify(out));
+console.log("wrote data/v3.json", (JSON.stringify(out).length / 1024).toFixed(0) + " KB");

@@ -1,0 +1,25 @@
+{
+  "note": "Front-table books are too new to have catalogue subjects on Open Library. TDA assigned each one or two research phrases from its publisher description or review (source per book). These phrases only choose which research the Living Shelf shows; they are not catalogue data.",
+  "assignedOn": "2026-12-02",
+  "books": {
+    "the-german-ward": {"subjects": ["prisoners of war", "war artists", "military nursing"], "src": "https://www.penguin.co.uk/books/485453/the-german-ward/9781529998993"},
+    "peck-and-peck": {"subjects": ["literary magazines", "poetry publishing"], "src": "https://www.bookbrowse.com/mag/reviews/index.cfm/ref/pr339392"},
+    "chain-reaction": {"subjects": ["crime fiction"], "src": "series genre (Jack Reacher)"},
+    "sabr": {"subjects": ["cricket", "muslim australians"], "src": "author (Usman Khawaja, Test cricketer) and title"},
+    "simple-weeknights": {"subjects": ["home cooking", "meal planning"], "src": "chart shelf: Cooking"},
+    "sprinkle-in-time": {"subjects": ["comics reading", "children's comics"], "src": "series genre (Dog Man graphic novels)"},
+    "american-hagwon": {"subjects": ["shadow education", "private tutoring"], "src": "https://americanlibrariesmagazine.org/?p=150174"},
+    "court-of-splintered-harmony": {"subjects": ["fantasy romance", "fairy folklore"], "src": "series genre (A Court of Thorns and Roses)"},
+    "fruit-fly": {"subjects": ["cultural appropriation", "publishing industry"], "src": "https://www.penguinrandomhouse.com/books/826827/fruit-fly-by-josh-silver/9798892426374"},
+    "songs-from-the-firefront": {"subjects": ["climate anxiety", "ageing parents"], "src": "https://www.panmacmillan.com/authors/tim-winton/songs-from-the-firefront/9781037419508"},
+    "the-things-we-never-say": {"subjects": ["loneliness", "secrecy"], "src": "https://books.apple.com/au/book/the-things-we-never-say/id6753196972"},
+    "partita": {"subjects": ["social class", "music performance"], "src": "https://bookshop.org/book/9780063577541"},
+    "fight-or-flight": {"subjects": ["middle school", "children's humor"], "src": "series genre (Diary of a Wimpy Kid)"},
+    "guinness-world-records-2027": {"subjects": ["world records"], "src": "title"},
+    "the-hollow": {"subjects": ["crime fiction", "police procedural"], "src": "series genre (Michael Connelly)"},
+    "the-correspondent": {"subjects": ["letter writing", "epistolary novel"], "src": "https://www.publishersweekly.com/9780593798430"},
+    "project-hail-mary": {"subjects": ["interstellar travel", "astrobiology"], "src": "publisher description (Andy Weir, 2021)"},
+    "the-let-them-theory": {"subjects": ["locus of control", "acceptance"], "src": "publisher description (Mel Robbins)"},
+    "before-the-coffee-gets-cold": {"subjects": ["time travel", "grief"], "src": "publisher description (Toshikazu Kawaguchi)"}
+  }
+}
