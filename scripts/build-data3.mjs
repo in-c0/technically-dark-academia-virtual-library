@@ -29,7 +29,9 @@ for (const sh of venue?.shelves || []) {
   for (const it of sh.items) {
     if (!it.isbn) continue;
     const id = "hh-" + it.isbn; items.push(id);
-    const bic = it.tags.filter((t) => /^bic_subject_/.test(t)).map((t) => t.replace(/^bic_subject_/, "").replace(/:.*$/, "").trim());
+    // BIC subjects ("Gender studies: men"): keep the specific part after a generic head ("Age groups: adolescents" → "adolescents")
+    const GEN = /^(age groups|interest age|diaries|advice on|general|children's|teenage|self-help & personal development|fiction|literary studies)/i;
+    const bic = it.tags.filter((t) => /^bic_subject_/.test(t)).map((t) => t.replace(/^bic_subject_/, "").trim()).map((t) => { const [h, r] = t.split(/:\s*/); return r && GEN.test(h) ? r : h; }).filter((t) => !GEN.test(t));
     const genre = (it.tags.find((t) => /^genre_/.test(t)) || "").replace(/^genre_/, "");
     snap.books[id] ||= { id, t: it.title, a: it.author ? [it.author] : [], isbn: it.isbn, subj: [...new Set(bic)], sec: GENRE[genre] || null, cover: { isbn: it.isbn, of: "isbn" }, why: "venue" };
   }
