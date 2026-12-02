@@ -70,14 +70,14 @@ async def run():
         await b.close()
     # data-level checks (run once): Living Shelf lanes must be per-item, not one list pasted on every book
     import collections, urllib.request
-    L = json.loads(urllib.request.urlopen(URL + "data/living.json").read())
+    L = json.loads(urllib.request.urlopen(urllib.request.Request(URL + "data/living.json", headers={"User-Agent": "Mozilla/5.0 tda-judge"})).read())
     for kind in ("livingBooks", "livingPapers"):
         lv = L[kind]; n = len(lv)
         for lane in ("author", "related", "latest", "prior", "opposing"):
             c = collections.Counter(x for v in lv.values() for x in v.get(lane, []))
             worst = c.most_common(1)
             check(f"data: {kind}.{lane} is per item (no title on >10% of shelves)", not worst or n < 20 or worst[0][1] <= max(4, n * 0.10), f"{worst} of {n}")
-    S = json.loads(urllib.request.urlopen(URL + "data/snapshot.json").read())
+    S = json.loads(urllib.request.urlopen(urllib.request.Request(URL + "data/snapshot.json", headers={"User-Agent": "Mozilla/5.0 tda-judge"})).read())
     titles = [sh["title"] for w in S["wings"] for sh in w["shelves"]]
     check("data: citation-ranked shelves say so in their title", all(("cited" in t) for t in titles if t.startswith(("Landmark", "Research frontiers"))), str(set(titles)))
     fails = [r for r in results if not r[1]]
