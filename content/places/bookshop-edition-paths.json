@@ -1,0 +1,86 @@
+{
+  "checkedOn": "2026-12-01",
+  "editions": [
+    {
+      "isbn13": "9781526622433",
+      "title": "Piranesi",
+      "author": "Susanna Clarke",
+      "editionSource": "https://www.bloomsbury.com/au/piranesi-9781526622433/",
+      "market": "AU",
+      "catalogueLinks": [
+        {
+          "bookseller": "Gleebooks",
+          "candidatePlaceIds": [
+            "au-sydney-gleebooks-glebe",
+            "au-sydney-gleebooks-dulwich-hill"
+          ],
+          "url": "https://gleebooks.com.au/p/piranesi",
+          "label": "Open Gleebooks listing",
+          "verification": "title and ISBN seen on page",
+          "branchAvailability": "unknown"
+        },
+        {
+          "bookseller": "Harry Hartog",
+          "candidatePlaceIds": [
+            "au-sydney-harry-hartog-bondi",
+            "au-sydney-harry-hartog-chatswood"
+          ],
+          "url": "https://www.harryhartog.com.au/products/piranesi-susanna-clarke-9781526622433",
+          "label": "Check pickup on Harry Hartog",
+          "verification": "title, ISBN and reserve-and-collect control seen on page",
+          "branchAvailability": "unknown"
+        }
+      ]
+    },
+    {
+      "isbn13": "9782070360024",
+      "title": "L’Étranger",
+      "author": "Albert Camus",
+      "editionSource": "https://www.cercle-enseignement.com/Ouvrages/Gallimard/Folio/L-Etranger",
+      "market": "FR",
+      "catalogueLinks": [
+        {
+          "bookseller": "Librairies Indépendantes",
+          "url": "https://www.librairiesindependantes.com/product/search/?query=9782070360024",
+          "label": "Find this edition at a participating bookshop",
+          "verification": "ISBN search returned the edition page, with matching title, author and EAN13",
+          "branchAvailability": "unknown"
+        }
+      ]
+    }
+  ],
+  "externalSearches": [
+    {
+      "market": "AU",
+      "name": "On the Shelf",
+      "url": "https://ontheshelf.com.au/",
+      "input": [
+        "title, author or ISBN",
+        "postcode"
+      ],
+      "capability": "public stock-search form, participating bookstores only"
+    },
+    {
+      "market": "FR",
+      "name": "Librairies Indépendantes",
+      "url": "https://www.librairiesindependantes.com/",
+      "input": [
+        "title or ISBN"
+      ],
+      "capability": "public search form backed by participating booksellers",
+      "isbnUrlTemplate": "https://www.librairiesindependantes.com/product/search/?query={isbn13}"
+    },
+    {
+      "market": "US",
+      "name": "Bookshop.org",
+      "url": "https://bookshop.org/pages/bookstores",
+      "capability": "locate and support participating sellers, physical shelf stock not implied"
+    },
+    {
+      "market": "GB/IE",
+      "name": "Booksellers Association",
+      "url": "https://www.booksellers.org.uk/bookshopsearch/",
+      "capability": "member directory with postcode, town and store-name search"
+    }
+  ]
+}
