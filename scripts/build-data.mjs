@@ -7,7 +7,7 @@ import { collectAll, saneReplacement } from "../lib/collect.mjs";
 const au = JSON.parse(await readFile("content/catalogue/au-bestsellers-2026-12-02.json", "utf8"));
 let prev = null; try { prev = JSON.parse(await readFile("data/snapshot.json", "utf8")); } catch {}
 const fails = [];
-const timer = setTimeout(() => { console.error("data build timed out; keeping committed snapshot"); process.exit(0); }, 12 * 60e3);
+const timer = setTimeout(() => { console.error("data build timed out; keeping committed snapshot"); process.exit(0); }, 9 * 60e3);
 let snap;
 try { snap = await collectAll({ au, log: (m) => fails.push(m), contact: process.env.TDA_CONTACT || "" }); }
 catch (e) { console.error("collect failed; keeping committed snapshot:", e.message); process.exit(0); }
