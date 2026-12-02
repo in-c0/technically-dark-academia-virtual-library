@@ -246,6 +246,11 @@ h1 { max-width: 760px; margin-bottom: 1.1rem; font-size: clamp(3.1rem, 8.2vw, 7.
 .text-button:hover { color: var(--gold-light); }
 .toast.is-visible { opacity: 1; }
 .error-state { color: #ecc1a7; }
+.book-title-button { display: block; width: 100%; margin: .25rem 0 .45rem; padding: 0; color: var(--paper); background: transparent; border: 0; text-align: left; font: 400 clamp(1.15rem, 1.45vw, 1.55rem)/1.08 var(--serif); }
+.book-title-button:hover { color: var(--gold-light); }
+.detail-copy { max-width: 680px; color: var(--muted); font: 400 .95rem/1.55 var(--serif); }
+.mobile-atlas-toggle { display: none; }
+.venue-search { min-height: 42px; padding: .6rem .7rem; color: var(--paper); background: #171713; border-color: var(--line); font-size: .75rem; }
 
 @media (max-width: 940px) {
   .masthead { flex-wrap: wrap; }
@@ -285,7 +290,10 @@ h1 { max-width: 760px; margin-bottom: 1.1rem; font-size: clamp(3.1rem, 8.2vw, 7.
   .research-stamp { display: flex; align-items: baseline; gap: .45rem; }
   .research-grid { grid-template-columns: 1fr; }
   .world-proof { padding-left: .8rem; }
+  .mobile-atlas-toggle { display: inline-flex; margin-left: .4rem; }
   .world-explorer { grid-template-columns: 1fr; }
+  .world-explorer.mobile-list-view .globe-panel { display: none; }
+  .world-explorer.mobile-list-view .venue-panel { max-height: none; }
   .globe-panel { border-right: 0; border-bottom: 1px solid var(--line); }
   .globe-wrap, #earth-canvas { min-height: 300px; }
   .venue-panel { max-height: 520px; }

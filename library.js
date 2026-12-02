@@ -37,11 +37,13 @@ let saved = stored(savedKey);
 const noteKey = 'tda.private-note.v1';
 function persistSaved() { try { localStorage.setItem(savedKey, JSON.stringify(saved)); } catch { toast('This browser could not save your shelf.'); } renderPersonalShelf(); }
 function updateSavedBadge() { $('saved-count').textContent = String(saved.length); $('personal-count').textContent = `${saved.length} ${saved.length === 1 ? 'work' : 'works'}`; }
-function makeCard({ id, title, authors, publicationDate, year, sourceName, landingPageUrl, pdfUrl, doi, citedByCount, disciplineId, purchaseLinks, chartSources, coverUrl }, kind) {
+function makeCard({ id, title, authors, publicationDate, year, sourceName, landingPageUrl, pdfUrl, doi, citedByCount, disciplineId, purchaseLinks, chartSources, coverUrl, record }, kind) {
   const card = el('article', null, kind === 'book' ? 'book-card' : 'research-card');
   const top = el('div', null, 'card-topline'); top.append(el('span', kind === 'book' ? 'Chart evidence' : (disciplineId || 'Research').replaceAll('-', ' '), 'card-kicker'));
   if (kind === 'book' && chartSources?.length) top.append(el('span', chartSources.length > 1 ? `In ${chartSources.length} charts` : 'Australian chart', 'card-source'));
-  card.append(top, el('h3', title));
+  const heading = el(kind === 'book' ? 'button' : 'h3', title, kind === 'book' ? 'book-title-button' : '');
+  if (kind === 'book') { heading.type = 'button'; heading.addEventListener('click', () => openBookDetail(record)); }
+  card.append(top, heading);
   card.append(el('p', kind === 'book' ? (authors || 'Author unavailable') : (authors?.join(', ') || 'Author details unavailable'), 'card-author'));
   const meta = el('p', null, 'card-meta');
   if (kind === 'book') { if (chartSources?.length) meta.textContent = chartSources.map(s => `${s.name || 'Chart'}${s.period ? ` · ${s.period}` : ''}`).join(' / '); else meta.textContent = 'Source evidence is listed on the record'; }
@@ -66,6 +68,42 @@ function makeCard({ id, title, authors, publicationDate, year, sourceName, landi
 
 let allBookCards = [];
 let showAllBooks = false;
+let bookRecords = new Map();
+let bookSourceIndex = {};
+function openBookDetail(book, updateRoute = true) {
+  if (!book) return;
+  const panel = $('book-detail');
+  panel.hidden = false;
+  panel.replaceChildren();
+  const back = el('button', '← Back to the shelf', 'text-button');
+  back.type = 'button';
+  back.addEventListener('click', () => history.back());
+  panel.append(back, el('p', 'Book inspection · edition record', 'eyebrow'), el('h3', book.title), el('p', (book.authors || []).join(', '), 'card-author'));
+  const edition = book.edition || {};
+  panel.append(el('p', `ISBN-13 ${edition.isbn13 || 'not listed'} · ${edition.format || 'edition format unavailable'}`, 'card-meta'));
+  panel.append(el('p', 'No full-text reading copy is provided for this edition here. Choose a source below to find or purchase the listed edition.', 'detail-copy'));
+  const links = el('div', null, 'detail-links');
+  for (const id of book.chartEvidenceIds || []) {
+    const source = bookSourceIndex[id];
+    const a = source && safeLink(`${source.name} · ${source.period}`, source.url, 'text-link');
+    if (a) links.append(a);
+  }
+  for (const item of book.editionLinks || []) {
+    const a = safeLink(`Find edition · ${item.provider}`, item.url, 'button button-small');
+    if (a) { a.addEventListener('click', () => capture('tda_purchase_link_clicked', { retailer: item.provider })); links.append(a); }
+  }
+  panel.append(links);
+  if (updateRoute) history.pushState({ bookId: book.id }, '', `/book/${encodeURIComponent(book.id)}`);
+  capture('tda_book_inspected');
+  panel.scrollIntoView({ behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth', block: 'start' });
+}
+function routeBook(path = location.pathname) {
+  const id = decodeURIComponent(path.match(/^\/book\/([^/]+)$/)?.[1] || '');
+  if (!id) { $('book-detail').hidden = true; return; }
+  const book = bookRecords.get(id);
+  if (book) openBookDetail(book, false);
+}
+window.addEventListener('popstate', () => { routeBook(); routeVenue(location.pathname); });
 function renderBooks(query = '') {
   const matches = allBookCards.filter(c => !query || c.dataset.search.includes(fold(query)));
   $('books').replaceChildren(...matches.slice(0, showAllBooks ? matches.length : 12));
@@ -77,7 +115,9 @@ async function loadBooks() {
   try {
     const data = await json('content/catalogue/au-bestsellers-2026-12-02.json');
     const records = data.books || data.records || [];
-    allBookCards = records.map(b => makeCard({ ...b, authors: (b.authors || [b.author_display || 'Author unavailable']).join?.(', ') || b.authors, chartSources: (b.chartEvidenceIds || []).map(id => ({ ...data.sources[id], id })).filter(s => s.url), purchaseLinks: (b.editionLinks || []).map(l => ({ label: `Buy · ${l.provider}`, retailer: l.provider, url: l.url })) }, 'book'));
+    bookRecords = new Map(records.map(b => [b.id, b]));
+    bookSourceIndex = data.sources || {};
+    allBookCards = records.map(b => makeCard({ ...b, record: b, authors: (b.authors || [b.author_display || 'Author unavailable']).join?.(', ') || b.authors, chartSources: (b.chartEvidenceIds || []).map(id => ({ ...data.sources[id], id })).filter(s => s.url), purchaseLinks: (b.editionLinks || []).map(l => ({ label: `Buy · ${l.provider}`, retailer: l.provider, url: l.url })) }, 'book'));
     renderBooks();
     $('book-total').textContent = fmt(records.length);
     $('book-source-note').textContent = `Dated chart evidence · retrieved ${data.retrievedOn || data.checkedOn || '2026-12-02'} · each edition link is shown when a source is available.`;
@@ -179,9 +219,11 @@ function drawEarth() {
  ctx.restore();ctx.strokeStyle='rgba(241,216,167,.42)';ctx.lineWidth=1;ctx.beginPath();ctx.arc(cx,cy,r,0,Math.PI*2);ctx.stroke();
 }
 function venueMatches(){const q=fold($('tour-search').value);return visits.filter(v=>!q||fold(`${v.name} ${v.locality} ${v.country}`).includes(q));}
-function showVenue(v){selectedVisit=v;const detail=$('venue-detail');detail.hidden=false;detail.replaceChildren(el('p',v.country+' · '+v.locality,'eyebrow'),el('h3',v.name),el('p',v.address,'venue-address'));const source=safeLink('Verification source ↗',v.sourceUrl,'text-link');const tour=safeLink('Enter the 360° tour ↗',v.visitUrl,'button');const cat=safeLink('Library catalogue',v.catalogueUrl,'text-link');if(source)detail.append(source);if(tour){tour.addEventListener('click',()=>capture('tda_venue_tour_opened',{country:v.country}));detail.append(tour);}if(cat)detail.append(cat);drawEarth();}
+function showVenue(v,updateRoute=true){selectedVisit=v;const detail=$('venue-detail');detail.hidden=false;detail.replaceChildren(el('p',v.country+' · '+v.locality,'eyebrow'),el('h3',v.name),el('p',v.address,'venue-address'));const source=safeLink('Verification source ↗',v.sourceUrl,'text-link');const tour=safeLink('Enter the 360° tour ↗',v.visitUrl,'button');const cat=safeLink('Library catalogue',v.catalogueUrl,'text-link');if(source)detail.append(source);if(tour){tour.addEventListener('click',()=>capture('tda_venue_tour_opened',{country:v.country}));detail.append(tour);}if(cat)detail.append(cat);if(updateRoute)history.pushState({venueId:v.id},'',`/place/${encodeURIComponent(v.id)}`);drawEarth();}
+function routeVenue(path=location.pathname){const id=decodeURIComponent(path.match(/^\/place\/([^/]+)$/)?.[1]||'');if(!id)return;const venue=visits.find(v=>v.id===id);if(venue)showVenue(venue,false);}
 function renderVenues(){const list=$('venue-list'),matches=venueMatches();$('venue-result-count').textContent=String(matches.length);list.replaceChildren(...matches.map(v=>{const b=el('button',null,'venue-row');b.type='button';b.setAttribute('aria-pressed',String(v===selectedVisit));b.append(el('strong',v.name),el('span',`${v.locality} · ${v.country}`));b.addEventListener('click',()=>{showVenue(v);list.querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',String(x===b)));});return b;}));if(!matches.length)list.append(el('p','No verified visits match that search.','empty-state'));}
 $('tour-search').addEventListener('input',renderVenues);
+$('atlas-view-toggle').addEventListener('click',e=>{const explorer=document.querySelector('.world-explorer');const listView=explorer.classList.toggle('mobile-list-view');e.currentTarget.setAttribute('aria-pressed',String(listView));e.currentTarget.textContent=listView?'Show map':'Show places';});
 let pointer=null;
 canvas.addEventListener('pointerdown',e=>{pointer={x:e.clientX,y:e.clientY,moved:false};canvas.setPointerCapture(e.pointerId);});
 canvas.addEventListener('pointermove',e=>{if(!pointer)return;const dx=e.clientX-pointer.x,dy=e.clientY-pointer.y;if(Math.abs(dx)+Math.abs(dy)>2)pointer.moved=true;rotation.lon+=dx*.45;rotation.lat=Math.max(-65,Math.min(65,rotation.lat-dy*.35));pointer.x=e.clientX;pointer.y=e.clientY;drawEarth();});
@@ -189,7 +231,7 @@ canvas.addEventListener('pointerup',e=>{if(pointer&&!pointer.moved){const rect=c
 canvas.addEventListener('wheel',e=>{e.preventDefault();zoom=Math.max(.75,Math.min(1.45,zoom+(e.deltaY<0?.08:-.08)));drawEarth();},{passive:false});
 canvas.addEventListener('keydown',e=>{if(e.key==='ArrowLeft')rotation.lon-=8;else if(e.key==='ArrowRight')rotation.lon+=8;else if(e.key==='ArrowUp')rotation.lat=Math.min(65,rotation.lat+8);else if(e.key==='ArrowDown')rotation.lat=Math.max(-65,rotation.lat-8);else return;e.preventDefault();drawEarth();});
 document.querySelectorAll('[data-globe]').forEach(b=>b.addEventListener('click',()=>{const a=b.dataset.globe;if(a==='zoom-in')zoom=Math.min(1.45,zoom+.12);if(a==='zoom-out')zoom=Math.max(.75,zoom-.12);if(a==='reset'){zoom=1;rotation={lon:-18,lat:20};}drawEarth();}));
-async function loadWorld(){try{const [topo,tours]=await Promise.all([json('content/maps/countries-110m.topo.json'),json('content/places/virtual-tours.json')]);geoFeatures=topoToFeatures(topo);visits=tours.venues.filter(v=>v.visitStatus==='verified_available'&&Number.isFinite(v.latitude)&&Number.isFinite(v.longitude));$('tour-total').textContent=String(visits.length);$('world-count').textContent=String(visits.length);$('globe-summary').textContent=`${visits.length} source-checked tours · Coordinates locate the venues; select a marker or list entry to visit.`;renderVenues();sizeCanvas();if(visits.length)showVenue(visits[0]);}catch(e){$('globe-summary').textContent='The map or verified tour list could not be loaded.';console.error(e);}}
+async function loadWorld(){try{const [topo,tours]=await Promise.all([json('content/maps/countries-110m.topo.json'),json('content/places/virtual-tours.json')]);geoFeatures=topoToFeatures(topo);visits=tours.venues.filter(v=>v.visitStatus==='verified_available'&&Number.isFinite(v.latitude)&&Number.isFinite(v.longitude));$('tour-total').textContent=String(visits.length);$('world-count').textContent=String(visits.length);$('globe-summary').textContent=`${visits.length} source-checked tours · Coordinates locate the venues; select a marker or list entry to visit.`;renderVenues();sizeCanvas();if(visits.length){routeVenue();if(!/^\/place\//.test(location.pathname))showVenue(visits[0],false);}}catch(e){$('globe-summary').textContent='The map or verified tour list could not be loaded.';console.error(e);}}
 new ResizeObserver(sizeCanvas).observe(canvas);
 
 // Public-library locations remain a separate address directory.
@@ -200,4 +242,4 @@ async function loadRegion(){selectedRegion=$('region').value;visible=12;$('place
 async function loadRegions(){try{regions=await json('content/places/index.json');regions.total=Object.values(regions).reduce((n,x)=>n+x,0);$('directory-total').textContent=fmt(regions.total);const group=el('optgroup');group.label='United States and territories';Object.keys(regions).sort((a,b)=>(stateNames[a]||a).localeCompare(stateNames[b]||b)).forEach(code=>{const o=el('option',stateNames[code]||code);o.value=code;group.append(o);});$('region').append(group);await loadRegion();}catch{$('directory-total').textContent='Unavailable';}}
 $('place-search').addEventListener('submit',e=>e.preventDefault());$('region').addEventListener('change',loadRegion);$('query').addEventListener('input',()=>{visible=12;renderPlaces();});$('more-places').addEventListener('click',()=>{visible+=12;renderPlaces();});
 $('personal-study').addEventListener('mouseenter',()=>capture('tda_study_section_viewed'),{once:true});
-loadBooks();loadResearch();loadWorld();loadRegions();renderPersonalShelf();loadSharedShelf();
+loadBooks().then(() => routeBook());loadResearch();loadWorld();loadRegions();renderPersonalShelf();loadSharedShelf();

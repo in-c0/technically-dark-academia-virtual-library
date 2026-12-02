@@ -2,6 +2,7 @@
 <html lang="en">
 <head>
   <meta charset="utf-8">
+  <base href="/">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="description" content="Enter a living library of real books, current research and real library spaces you can visit online.">
   <meta name="theme-color" content="#171713">
@@ -102,11 +103,11 @@
           <h2 id="world-title">Walk into a library from here</h2>
           <p class="section-intro">Turn the Earth to find an actual library with a source-linked virtual tour. Select a marker or use the searchable list; tours open on their official or authorized host.</p>
         </div>
-        <div class="world-proof"><strong id="world-count">0</strong><span>verified tours<br><small>address directory counted separately</small></span></div>
+        <div class="world-proof"><strong id="world-count">0</strong><span>verified tours<br><small>address directory counted separately</small></span><button id="atlas-view-toggle" class="button button-small button-outline mobile-atlas-toggle" type="button" aria-pressed="false">Show places</button></div>
       </div>
       <div class="world-explorer">
         <div class="globe-panel">
-          <div class="globe-topline"><span><span class="status-dot"></span> Global Library Network</span><label class="visually-hidden" for="tour-search">Search virtual visits</label><input id="tour-search" type="search" placeholder="Search venue or city"></div>
+          <div class="globe-topline"><span><span class="status-dot"></span> Global Library Network</span></div>
           <div class="globe-wrap">
             <canvas id="earth-canvas" tabindex="0" aria-label="Interactive Earth. Drag or use arrow keys to rotate. Select a marker to inspect that library."></canvas>
             <div class="globe-controls" aria-label="Globe controls">
@@ -118,6 +119,7 @@
           <div id="globe-summary" class="globe-caption">Drag to rotate · Scroll or use + / − to zoom · The list below mirrors the markers.</div>
         </div>
         <aside class="venue-panel" aria-label="Verified virtual visits">
+          <label class="visually-hidden" for="tour-search">Search virtual visits</label><input id="tour-search" class="venue-search" type="search" placeholder="Search venue or city">
           <div class="venue-list-heading"><span>Available to visit</span><span id="venue-result-count">0</span></div>
           <div id="venue-list" class="venue-list" aria-live="polite"><p class="loading">Checking verified tours…</p></div>
           <div id="venue-detail" class="venue-detail" hidden></div>

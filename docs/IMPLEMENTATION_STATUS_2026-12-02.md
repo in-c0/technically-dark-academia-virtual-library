@@ -5,6 +5,7 @@ This is an implementation snapshot, not a claim that the launch targets have bee
 ## Available in the current implementation
 
 - A responsive, source-led book hall using 19 edition-level Australian chart records. Each retained record has at least one dated chart evidence reference and verified edition purchase links. One older candidate (`Atomic Habits`) is retained in `excludedRecords` because this snapshot contains no qualifying chart citation. Jacket display permission remains unverified, so no cover images are shown.
+- A book inspection panel with edition ISBN, chart provenance, and retailer/publisher routes, plus stable `/book/:id` URLs. Each virtual visit has a stable `/place/:id` URL.
 - A dated discovery sample of 41 OpenAlex works across 10 topic areas. These are records marked as having an open-access location, not 41 quality-reviewed articles or proof that every copy is freely reusable.
 - Seven source-linked 360° virtual library visits, six in California and one in Qatar. Links open on the official or tour-host page; this site does not claim embedding rights or a partnership.
 - A globe drawn from the open `world-atlas` Natural Earth boundaries, with drag, keyboard rotation, zoom, selectable venue markers, and a searchable list. The globe lists only the seven tour-verified venues.
