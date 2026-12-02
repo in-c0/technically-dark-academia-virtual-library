@@ -1,68 +1,62 @@
 <!doctype html>
 <html lang="en">
 <head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="Read and annotate original fiction in a blue-hour bookshop, or find a real library or bookshop.">
-  <meta name="theme-color" content="#191610">
-  <title>Technically Dark Academia · Virtual Library</title>
-  <link rel="stylesheet" href="library.css">
-  <script type="module" src="library.js"></script>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Technically Dark Academia · The living library of human knowledge</title>
+<meta name="description" content="Walk into a library of today's books and this week's research. Real covers, real papers, and a path from every one to a library, a bookshop or the open-access text.">
+<meta name="theme-color" content="#11171a">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="preconnect" href="https://covers.openlibrary.org">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="preload" as="image" href="assets/env/hall-2k.jpg" media="(min-aspect-ratio: 1/1)">
+<link rel="preload" as="image" href="assets/env/hall-portrait.jpg" media="(max-aspect-ratio: 1/1)">
+<link rel="stylesheet" href="app.css">
 </head>
 <body>
-  <header class="masthead">
-    <a href="#shelves" class="wordmark">Technically Dark Academia</a>
-    <nav aria-label="Library">
-      <a href="#shelves">Shelves</a>
-      <a href="#places">Real places</a>
+<!-- Act 1: arrival. The hall is a photoreal plate; the books on the front table are today's real covers drawn in WebGL. -->
+<section id="arrival" class="arrival" aria-label="Entrance">
+  <picture class="plate">
+    <source media="(max-aspect-ratio: 1/1)" srcset="assets/env/hall-portrait.jpg">
+    <img src="assets/env/hall-2k.jpg" alt="A tall bookshop hall at dusk: two storeys of oak shelves, brass lamps on long tables, a glass skylight and three arched windows." fetchpriority="high">
+  </picture>
+  <canvas id="row" aria-hidden="true"></canvas>
+  <div class="row-fallback" id="rowFallback" hidden></div>
+  <div class="titling">
+    <p class="kicker">Technically Dark Academia</p>
+    <h1>The living library<br>of human knowledge.</h1>
+  </div>
+  <div class="arrive-cta">
+    <button class="enter" id="enter">Enter the Library</button>
+    <a class="resume" id="resume" hidden></a>
+    <p class="stamp" id="stamp"></p>
+  </div>
+  <div class="booktip" id="booktip" role="status"></div>
+</section>
+
+<!-- Act 2: the library. One screen; shelves scroll inside their own panel. -->
+<div id="library" class="library" hidden>
+  <header class="bar">
+    <button class="mark" id="home" title="Back to the entrance">TDA</button>
+    <nav class="wings" aria-label="Rooms">
+      <button data-room="hall" aria-pressed="true">Book Hall</button>
+      <button data-room="research" aria-pressed="false">Research Wing</button>
+      <button data-room="world" aria-pressed="false">Living World</button>
     </nav>
+    <label class="find"><span class="sr">Filter what is on the shelves</span><input id="find" type="search" placeholder="Filter the shelves…" autocomplete="off"></label>
   </header>
-  <main>
-    <section class="hero" aria-labelledby="hero-title">
-      <div>
-        <h1 id="hero-title">The Blue-Hour<br>Atrium</h1>
-        <p>An imaginary bookshop for reading slowly.</p>
-        <a class="button" href="#shelves">Explore the shelves</a>
-      </div>
-    </section>
-    <section class="section" id="shelves" aria-labelledby="shelf-title">
-      <p class="eyebrow">Original fiction</p>
-      <h2 id="shelf-title">Pick up a book</h2>
-      <div id="books" class="books"><p>Opening the shelves…</p></div>
-      <section id="reader" class="reader" hidden aria-labelledby="book-title">
-        <article>
-          <p id="book-shelf" class="eyebrow"></p>
-          <h3 id="book-title" tabindex="-1"></h3>
-          <p id="book-author" class="muted"></p>
-          <p id="excerpt" class="excerpt"></p>
-          <details id="margin"><summary>Read marginalia</summary><p id="margin-text"></p></details>
-          <details id="research"><summary>Follow a research thread</summary><p id="research-question"></p><div id="related"></div></details>
-        </article>
-        <aside class="notebook">
-          <label for="note">Your notebook</label>
-          <p id="note-prompt"></p>
-          <textarea id="note" rows="6" aria-describedby="note-prompt" placeholder="What caught your attention?"></textarea>
-          <div class="actions">
-            <button type="button" id="save">Save on this device</button>
-            <button type="button" id="export" class="secondary">Download Markdown</button>
-          </div>
-          <p id="note-status" role="status"></p>
-        </aside>
-      </section>
-    </section>
-    <section class="section places" id="places" aria-labelledby="places-title">
-      <p class="eyebrow">Beyond the atrium</p>
-      <h2 id="places-title">Find a real place to read</h2>
-      <form id="place-search">
-        <label>Region<select id="region"><option value="SYD">Sydney, Australia</option></select></label>
-        <label>Find a place<input type="search" id="query" placeholder="Name, suburb or postcode" autocomplete="off"></label>
-      </form>
-      <p id="place-status" role="status"></p>
-      <ul id="places-list"></ul>
-      <button type="button" id="more" class="secondary" hidden>Show more places</button>
-      <p id="place-source" class="muted"></p>
-    </section>
-  </main>
-  <footer>Technically Dark Academia · Virtual Library</footer>
+  <aside class="rail" id="rail" aria-label="Shelves"></aside>
+  <main class="stage" id="stage" tabindex="-1"></main>
+  <footer class="foot" id="foot"></footer>
+</div>
+
+<!-- The Living Shelf: opens over the library for one book or paper. -->
+<div class="shelfov" id="ov" role="dialog" aria-modal="true" aria-labelledby="ovTitle" hidden>
+  <div class="sheet" id="sheet"></div>
+</div>
+<div class="toast" id="toast" role="status"></div>
+
+<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js"}}</script>
+<script type="module" src="app.js"></script>
 </body>
 </html>

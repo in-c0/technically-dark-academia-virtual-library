@@ -14,7 +14,17 @@ A virtual bookshop and library where curiosity becomes an explorable place.
 
 The existing prototype description below is not evidence that these new requirements are implemented.
 
-## Web prototype
+## v2 implementation (2026-12-02)
+
+Live: https://tda-virtual-library.pages.dev · spec and status: [docs/V2_SPEC.md](docs/V2_SPEC.md) · reference ledger: [docs/BORROW.md](docs/BORROW.md)
+
+- **Arrival:** photoreal hall plate (`assets/env/`, Higgsfield Nano Banana 2.1) with today's most-opened real covers standing on the front table in WebGL (`hero.js`). Deep links skip it.
+- **Book Hall / Research Wing / Living World** in one screen (`app.js`, `world.js`); every book and paper opens a Living Shelf.
+- **Data:** `scripts/build-data.mjs` (shared collector `lib/collect.mjs`) pulls Open Library + OpenAlex into `data/snapshot.json` and `data/living.json` on every Pages build. Worker `tda-refresh` (`worker/`, cron 19:17 UTC) triggers a fresh production build daily. A collapsed pull keeps the committed snapshot.
+- **Check:** `python3 -m http.server 8811` then `python3 scripts/judge.py http://localhost:8811/` (3 viewports, recounts, covers, Living Shelf, globe, deep links, console).
+- The previous fixture prototype lives in `legacy/`.
+
+## Web prototype (legacy/)
 
 From the repository root, run `python -m http.server 8000` and open <http://localhost:8000>. The reader has five original fictional volumes with opening passages, marginalia and related reading threads. Notes can be saved to this browser or downloaded as Markdown.
 

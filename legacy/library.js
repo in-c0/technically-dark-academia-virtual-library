@@ -83,7 +83,7 @@ byId('export').addEventListener('click', () => {
 
 async function loadBooks() {
   try {
-    const data = await readJson('content/books.seed.json');
+    const data = await readJson('../content/books.seed.json');
     shelf.replaceChildren();
     for (const book of data.books) {
       books.set(book.id, book);
@@ -152,7 +152,7 @@ async function loadPlaces() {
   more.hidden = true;
   try {
     if (!cache.has(selected)) {
-      const rows = await readJson(`content/places/${selected === 'SYD' ? 'sydney' : selected}.json`);
+      const rows = await readJson(`../content/places/${selected === 'SYD' ? 'sydney' : selected}.json`);
       const entries = selected === 'SYD' ? rows : rows.map(([, name, address, city, zip]) => ({
         name, area: `${address}, ${city}, ${selected} ${zip}`, kind: 'library'
       }));
@@ -176,7 +176,7 @@ async function loadPlaces() {
 
 async function loadRegions() {
   try {
-    const index = await readJson('content/places/index.json');
+    const index = await readJson('../content/places/index.json');
     usTotal = Object.values(index).reduce((sum, count) => sum + count, 0);
     const group = make('optgroup');
     group.label = 'United States and territories';
