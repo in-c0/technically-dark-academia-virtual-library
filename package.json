@@ -1,0 +1,33 @@
+{
+  "name": "technically-dark-academia-virtual-library",
+  "version": "1.0.0",
+  "description": "A virtual bookshop and library where curiosity becomes an explorable place.",
+  "main": "library.js",
+  "directories": {
+    "doc": "docs"
+  },
+  "scripts": {
+    "build": "node scripts/build-site.mjs",
+    "verify": "node scripts/validate-content.mjs",
+    "judge": "node scripts/judge-browser.mjs",
+    "dev": "npm run build && python3 -m http.server 8000 --directory dist"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/in-c0/technically-dark-academia-virtual-library.git"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "type": "module",
+  "bugs": {
+    "url": "https://github.com/in-c0/technically-dark-academia-virtual-library/issues"
+  },
+  "homepage": "https://github.com/in-c0/technically-dark-academia-virtual-library#readme",
+  "dependencies": {
+    "posthog-js": "1.456.5"
+  },
+  "devDependencies": {
+    "esbuild": "0.28.2"
+  }
+}

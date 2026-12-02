@@ -1,0 +1,34 @@
+import assert from 'node:assert/strict';
+import { readFile } from 'node:fs/promises';
+const read = async p => JSON.parse(await readFile(new URL(`../${p}`, import.meta.url), 'utf8'));
+const books = await read('content/catalogue/au-bestsellers-2026-12-02.json');
+assert.ok(Array.isArray(books.books) && books.books.length > 0, 'book chart snapshot is populated');
+const ids = new Set();
+const validIsbn13 = value => /^97[89]\d{10}$/.test(value) && [...value].reduce((sum, digit, i) => sum + Number(digit) * (i % 2 ? 3 : 1), 0) % 10 === 0;
+for (const b of books.books) {
+  assert.ok(b.id && b.title && b.edition?.isbn13, `book has identity and edition: ${b.id}`);
+  assert.ok(validIsbn13(b.edition.isbn13), `${b.title} has a valid ISBN-13 checksum`);
+  assert.ok(!ids.has(b.id), `book id is unique: ${b.id}`); ids.add(b.id);
+  assert.ok(b.chartEvidenceIds?.length, `${b.title} has chart evidence`);
+  for (const id of b.chartEvidenceIds) assert.ok(books.sources[id]?.url, `${b.title} evidence source ${id} exists`);
+  for (const link of b.editionLinks || []) assert.equal(new URL(link.url).protocol, 'https:', `${b.title} purchase route uses HTTPS`);
+}
+const research = await read('content/research/frontiers.json');
+assert.equal(research.disciplines.length, 10, 'ten research disciplines');
+assert.equal(research.totalRecords, research.disciplines.reduce((n, g) => n + g.records.length, 0), 'research total matches records');
+for (const group of research.disciplines) for (const work of group.records) {
+  assert.ok(work.id && work.title && work.openAlexUrl && work.disciplineId === group.id, 'research record has source identity');
+  assert.ok(work.pdfUrl || work.landingPageUrl || work.doi, `${work.id} has an access route`);
+}
+const tours = await read('content/places/virtual-tours.json');
+assert.equal(tours.count, tours.venues.length, 'tour count matches venue records');
+assert.equal(new Set(tours.venues.map(v => v.id)).size, tours.venues.length, 'venue ids are unique');
+for (const v of tours.venues) {
+  assert.equal(v.visitStatus, 'verified_available');
+  assert.ok(v.name && v.country && v.locality && v.sourceUrl && v.visitUrl && Number.isFinite(v.latitude) && Number.isFinite(v.longitude));
+  assert.equal(new URL(v.visitUrl).protocol, 'https:');
+}
+const directory = await read('content/places/index.json');
+const total = Object.values(directory).reduce((n, x) => n + x, 0);
+assert.ok(total > 0, 'directory has addresses');
+console.log(JSON.stringify({ chartBackedBooks: books.books.length, researchRecords: research.totalRecords, disciplines: research.disciplines.length, verifiedVirtualTours: tours.venues.length, separateUsLibraryAddresses: total }, null, 2));

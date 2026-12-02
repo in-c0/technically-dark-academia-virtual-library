@@ -1,210 +1,203 @@
-import stateNames from "./state-names.js";
+import stateNames from './state-names.js';
 
-const byId = id => document.getElementById(id);
-const make = (tag, text, className) => {
-  const element = document.createElement(tag);
-  if (text) element.textContent = text;
-  if (className) element.className = className;
-  return element;
-};
-const link = (text, url) => {
-  const element = make('a', text);
-  element.href = url;
-  element.target = '_blank';
-  element.rel = 'noopener noreferrer';
-  return element;
-};
-const readJson = async path => {
-  const response = await fetch(path);
-  if (!response.ok) throw new Error(`Could not load ${path}`);
-  return response.json();
-};
+const $ = id => document.getElementById(id);
+const el = (tag, text, className) => { const n = document.createElement(tag); if (text != null) n.textContent = text; if (className) n.className = className; return n; };
+const safeLink = (label, url, className = 'text-link') => { if (!url || !/^https:\/\//i.test(url)) return null; const a = el('a', label, className); a.href = url; a.target = '_blank'; a.rel = 'noopener noreferrer'; return a; };
+const json = async path => { const r = await fetch(path); if (!r.ok) throw Error(`${path}: ${r.status}`); return r.json(); };
+const fmt = n => Number(n || 0).toLocaleString('en-US');
+const fold = s => (s || '').toLowerCase().normalize('NFD').replace(/\p{Diacritic}/gu, '');
+let analytics = null;
+let toastTimer;
+function toast(message) { const t = $('toast'); t.textContent = message; t.classList.add('is-visible'); clearTimeout(toastTimer); toastTimer = setTimeout(() => t.classList.remove('is-visible'), 2600); }
 
-const shelf = byId('books');
-const reader = byId('reader');
-const note = byId('note');
-const noteStatus = byId('note-status');
-const books = new Map();
-const bookButtons = new Map();
-const drafts = new Map();
-let openBook;
-
-const noteKey = book => `tda.note.v1.${book.id}`;
-
-function showBook(book) {
-  if (openBook) drafts.set(openBook.id, note.value);
-  openBook = book;
-  reader.hidden = false;
-  for (const [id, button] of bookButtons) button.setAttribute('aria-pressed', String(id === book.id));
-  byId('book-shelf').textContent = book.shelf;
-  byId('book-title').textContent = book.title;
-  byId('book-author').textContent = book.author_display;
-  byId('excerpt').textContent = book.opening_excerpt;
-  const { margin, research } = book.detail_layers;
-  byId('margin').open = false;
-  byId('research').open = false;
-  byId('margin-text').textContent = `“${margin.anchor}” — ${margin.text}`;
-  byId('research-question').textContent = research.question;
-  byId('related').replaceChildren(...research.related_ids.filter(id => books.has(id)).map(id => {
-    const related = books.get(id);
-    const button = make('button', related.title, 'secondary');
-    button.type = 'button';
-    button.addEventListener('click', () => showBook(related));
-    return button;
-  }));
-  byId('note-prompt').textContent = book.note_prompt;
-  noteStatus.textContent = '';
+// Consent is explicit; identifying fields, titles, search text and private notes are never sent.
+const consentKey = 'tda.analytics-consent.v1';
+const visitorKey = 'tda.visit.v1';
+let analyticsConsent = (() => { try { return localStorage.getItem(consentKey); } catch { return null; } })();
+async function initAnalytics() {
   try {
-    note.value = drafts.get(book.id) ?? localStorage.getItem(noteKey(book)) ?? '';
-  } catch {
-    note.value = drafts.get(book.id) ?? '';
-  }
-  byId('book-title').focus();
+    const config = await json('analytics-config.json');
+    if (!config.enabled || analyticsConsent !== 'yes') return;
+    const { default: posthog } = await import('posthog-js');
+    posthog.init(config.key, { api_host: config.host, defaults: '2026-08-30', autocapture: false, disable_session_recording: true, capture_pageview: true, capture_pageleave: true, persistence: 'localStorage+cookie', person_profiles: 'never', loaded: p => { analytics = p; } });
+    analytics = posthog;
+    analytics.register({ product: 'tda' });
+    const now = Date.now();
+    let previous = 0;
+    try { previous = Number(localStorage.getItem(visitorKey) || 0); localStorage.setItem(visitorKey, String(now)); } catch { /* storage can be unavailable */ }
+    const days = previous ? (now - previous) / 86400000 : null;
+    analytics.capture('tda_visit', { visit_type: previous ? 'return' : 'first', days_since_previous: days == null ? null : Math.floor(days), d1_return: days != null && days >= 1, d7_return: days != null && days >= 7 });
+  } catch (e) { console.info('Optional analytics unavailable.', e); }
 }
+function capture(event, props = {}) { try { analytics?.capture(event, props); } catch { /* analytics must never block the library */ } }
 
-byId('save').addEventListener('click', () => {
-  try {
-    localStorage.setItem(noteKey(openBook), note.value);
-    noteStatus.textContent = 'Saved on this device.';
-  } catch {
-    noteStatus.textContent = 'This browser blocked saving. You can still download your note.';
-  }
-});
-note.addEventListener('input', () => { noteStatus.textContent = ''; });
-byId('export').addEventListener('click', () => {
-  const markdown = `# ${openBook.title}\n\n${note.value}\n`;
-  const url = URL.createObjectURL(new Blob([markdown], { type: 'text/markdown;charset=utf-8' }));
-  const download = make('a');
-  download.href = url;
-  download.download = `${openBook.id}.md`;
-  download.click();
-  setTimeout(() => URL.revokeObjectURL(url), 1000);
-});
-
-async function loadBooks() {
-  try {
-    const data = await readJson('content/books.seed.json');
-    shelf.replaceChildren();
-    for (const book of data.books) {
-      books.set(book.id, book);
-      const button = make('button', null, 'book');
-      button.type = 'button';
-      button.setAttribute('aria-pressed', 'false');
-      button.append(make('strong', book.title), make('small', book.shelf));
-      button.addEventListener('click', () => showBook(book));
-      bookButtons.set(book.id, button);
-      shelf.append(button);
-    }
-  } catch {
-    shelf.textContent = 'The shelves could not be opened. Refresh this page to try again.';
-  }
-}
-
-const region = byId('region');
-const query = byId('query');
-const placeStatus = byId('place-status');
-const placeList = byId('places-list');
-const more = byId('more');
-const placeSource = byId('place-source');
-const cache = new Map();
-const catalogue = 'https://library.cityofsydney.nsw.gov.au/Montage/Default.aspx';
-const source = 'https://www.imls.gov/research-evaluation/surveys/public-libraries-survey-pls';
-const fold = value => value.toLowerCase().normalize('NFD').replace(/\p{Diacritic}/gu, '');
-let places = [];
-let visibleCount = 12;
-let placeState = 'loading';
-let loadSequence = 0;
-let usTotal = 0;
-
-function placeCard(place) {
-  const card = make('li', null, 'place');
-  card.append(make('h3', place.name), make('p', place.area));
-  if (place.website) {
-    card.append(link(place.kind === 'bookshop' ? 'Bookshop website' : 'Library website', place.website));
-    if (place.kind === 'library') card.append(link('Browse catalogue', catalogue));
+const stored = key => { try { return JSON.parse(localStorage.getItem(key) || '[]'); } catch { return []; } };
+const savedKey = 'tda.saved.v1';
+let saved = stored(savedKey);
+const noteKey = 'tda.private-note.v1';
+function persistSaved() { try { localStorage.setItem(savedKey, JSON.stringify(saved)); } catch { toast('This browser could not save your shelf.'); } renderPersonalShelf(); }
+function updateSavedBadge() { $('saved-count').textContent = String(saved.length); $('personal-count').textContent = `${saved.length} ${saved.length === 1 ? 'work' : 'works'}`; }
+function makeCard({ id, title, authors, publicationDate, year, sourceName, landingPageUrl, pdfUrl, doi, citedByCount, disciplineId, purchaseLinks, chartSources, coverUrl }, kind) {
+  const card = el('article', null, kind === 'book' ? 'book-card' : 'research-card');
+  const top = el('div', null, 'card-topline'); top.append(el('span', kind === 'book' ? 'Chart evidence' : (disciplineId || 'Research').replaceAll('-', ' '), 'card-kicker'));
+  if (kind === 'book' && chartSources?.length) top.append(el('span', chartSources.length > 1 ? `In ${chartSources.length} charts` : 'Australian chart', 'card-source'));
+  card.append(top, el('h3', title));
+  card.append(el('p', kind === 'book' ? (authors || 'Author unavailable') : (authors?.join(', ') || 'Author details unavailable'), 'card-author'));
+  const meta = el('p', null, 'card-meta');
+  if (kind === 'book') { if (chartSources?.length) meta.textContent = chartSources.map(s => `${s.name || 'Chart'}${s.period ? ` · ${s.period}` : ''}`).join(' / '); else meta.textContent = 'Source evidence is listed on the record'; }
+  else meta.textContent = [year, sourceName, citedByCount ? `${fmt(citedByCount)} citations reported` : ''].filter(Boolean).join(' · ');
+  card.append(meta);
+  const controls = el('div', null, 'card-actions');
+  const save = el('button', saved.some(x => x.id === id) ? 'Saved ✓' : 'Save to my study', 'button button-small button-outline'); save.type = 'button'; save.setAttribute('aria-pressed', String(saved.some(x => x.id === id)));
+  save.addEventListener('click', () => { const i = saved.findIndex(x => x.id === id); if (i >= 0) { saved.splice(i, 1); toast('Removed from your study.'); } else { saved.unshift({ id, title, authors: kind === 'book' ? authors : authors?.join(', '), kind, url: landingPageUrl || purchaseLinks?.[0]?.url || chartSources?.[0]?.url || (doi ? `https://doi.org/${doi.replace(/^https?:\/\/doi.org\//, '')}` : ''), savedAt: new Date().toISOString() }); toast('Added to your study.'); capture('tda_item_saved', { item_type: kind }); } persistSaved(); save.textContent = saved.some(x => x.id === id) ? 'Saved ✓' : 'Save to my study'; save.setAttribute('aria-pressed', String(saved.some(x => x.id === id))); });
+  controls.append(save);
+  if (kind === 'book') {
+    for (const item of purchaseLinks || []) { const a = safeLink(item.label || `Find at ${item.retailer || 'bookseller'}`, item.url, 'button button-small'); if (a) { a.addEventListener('click', () => capture('tda_purchase_link_clicked', { retailer: item.retailer || 'unspecified' })); controls.append(a); } }
+    for (const item of chartSources || []) { const a = safeLink('Chart source', item.url, 'text-link'); if (a) { a.addEventListener('click', () => capture('tda_chart_source_opened')); controls.append(a); break; } }
   } else {
-    const url = new URL('https://www.google.com/maps/search/');
-    url.search = new URLSearchParams({ api: '1', query: `${place.name}, ${place.area}` });
-    card.append(link('Find on map', url));
+    const url = pdfUrl || landingPageUrl || (doi ? `https://doi.org/${doi.replace(/^https?:\/\/doi.org\//, '')}` : null);
+    const a = safeLink(pdfUrl ? 'Open repository copy' : 'Open record', url, 'button button-small'); if (a) { a.addEventListener('click', () => capture('tda_research_opened', { discipline: disciplineId })); controls.append(a); }
+    const doiLink = doi ? safeLink('DOI', /^https?:\/\//.test(doi) ? doi : `https://doi.org/${doi}`, 'text-link') : null; if (doiLink) controls.append(doiLink);
   }
+  card.append(controls);
+  card.dataset.search = fold([title, authors, sourceName, disciplineId, ...(chartSources || []).map(s => s.sourceName || s.name)].join(' '));
   return card;
 }
 
-function renderPlaces() {
-  if (placeState !== 'ready') return;
-  const terms = fold(query.value.trim()).split(/\s+/).filter(Boolean);
-  const matches = places.filter(place => terms.every(term => place.search.includes(term)));
-  placeStatus.textContent = matches.length
-    ? `${matches.length.toLocaleString('en-US')} ${matches.length === 1 ? 'place' : 'places'}`
-    : 'No places match your search in this region.';
-  placeList.replaceChildren(...matches.slice(0, visibleCount).map(placeCard));
-  more.hidden = matches.length <= visibleCount;
+let allBookCards = [];
+let showAllBooks = false;
+function renderBooks(query = '') {
+  const matches = allBookCards.filter(c => !query || c.dataset.search.includes(fold(query)));
+  $('books').replaceChildren(...matches.slice(0, showAllBooks ? matches.length : 12));
+  $('book-result-count').textContent = `${fmt(matches.length)} chart-backed editions`;
+  $('show-all-books').hidden = matches.length <= 12 || showAllBooks;
 }
-
-async function loadPlaces() {
-  const selected = region.value;
-  const sequence = ++loadSequence;
-  visibleCount = 12;
-  placeState = 'loading';
-  placeStatus.textContent = 'Loading places…';
-  placeList.replaceChildren();
-  placeSource.replaceChildren();
-  more.hidden = true;
+async function loadBooks() {
+  const root = $('books');
   try {
-    if (!cache.has(selected)) {
-      const rows = await readJson(`content/places/${selected === 'SYD' ? 'sydney' : selected}.json`);
-      const entries = selected === 'SYD' ? rows : rows.map(([, name, address, city, zip]) => ({
-        name, area: `${address}, ${city}, ${selected} ${zip}`, kind: 'library'
-      }));
-      cache.set(selected, entries.map(place => ({ ...place, search: fold(`${place.name} ${place.area}`) })));
-    }
-    if (sequence !== loadSequence) return;
-    places = cache.get(selected);
-    placeState = 'ready';
-    if (selected === 'SYD') {
-      placeSource.append('Sources · ', link('City of Sydney', 'https://www.cityofsydney.nsw.gov.au/libraries'), ' and ', link('Kinokuniya', 'https://kinokuniya.com.au/'));
-    } else {
-      placeSource.append(`Directory of ${usTotal.toLocaleString('en-US')} U.S. public library locations · `, link('IMLS FY 2024 survey', source), '. Check the venue for current hours and services.');
-    }
-    renderPlaces();
-  } catch {
-    if (sequence !== loadSequence) return;
-    placeState = 'error';
-    placeStatus.textContent = 'Could not load this region. Switch regions or refresh to try again.';
-  }
+    const data = await json('content/catalogue/au-bestsellers-2026-12-02.json');
+    const records = data.books || data.records || [];
+    allBookCards = records.map(b => makeCard({ ...b, authors: (b.authors || [b.author_display || 'Author unavailable']).join?.(', ') || b.authors, chartSources: (b.chartEvidenceIds || []).map(id => ({ ...data.sources[id], id })).filter(s => s.url), purchaseLinks: (b.editionLinks || []).map(l => ({ label: `Buy · ${l.provider}`, retailer: l.provider, url: l.url })) }, 'book'));
+    renderBooks();
+    $('book-total').textContent = fmt(records.length);
+    $('book-source-note').textContent = `Dated chart evidence · retrieved ${data.retrievedOn || data.checkedOn || '2026-12-02'} · each edition link is shown when a source is available.`;
+    $('show-all-books').addEventListener('click', () => { showAllBooks = true; renderBooks($('catalogue-search').value); });
+  } catch { root.replaceChildren(el('p', 'The dated book chart snapshot could not be loaded.', 'error-state')); }
 }
 
-async function loadRegions() {
+let researchRecords = [];
+let activeDiscipline = 'all';
+let researchCards = [];
+let showAllResearch = false;
+function renderResearch(query = '') {
+  const matches = researchCards.filter(c => (activeDiscipline === 'all' || c.dataset.discipline === activeDiscipline) && (!query || c.dataset.search.includes(fold(query))));
+  $('research-list').replaceChildren(...matches.slice(0, showAllResearch ? matches.length : 24));
+  $('show-all-research').hidden = matches.length <= 24 || showAllResearch;
+  $('research-status').textContent = `${fmt(matches.length)} records shown · ${fmt(researchRecords.length)} records in this dated discovery sample`;
+}
+async function loadResearch() {
   try {
-    const index = await readJson('content/places/index.json');
-    usTotal = Object.values(index).reduce((sum, count) => sum + count, 0);
-    const group = make('optgroup');
-    group.label = 'United States and territories';
-    const codes = Object.keys(index).sort((a, b) => stateNames[a].localeCompare(stateNames[b]));
-    for (const code of codes) {
-      const option = make('option', stateNames[code]);
-      option.value = code;
-      group.append(option);
-    }
-    region.append(group);
-  } catch {
-    const hint = make('p', 'The U.S. region list is temporarily unavailable.');
-    byId('place-search').after(hint);
-  }
+    const data = await json('content/research/frontiers.json');
+    const groups = data.disciplines || [];
+    researchRecords = groups.flatMap(g => g.records || []);
+    $('research-date').textContent = data.retrievedOn || 'Date unavailable';
+    $('paper-total').textContent = fmt(researchRecords.length);
+    const filters = $('discipline-filters');
+    const all = [{ id: 'all', name: `All fields (${researchRecords.length})` }, ...groups.map(g => ({ id: g.id, name: `${g.name} (${(g.records || []).length})` }))];
+    filters.replaceChildren(...all.map(f => { const b = el('button', f.name, 'filter-chip'); b.type = 'button'; b.setAttribute('aria-pressed', String(f.id === activeDiscipline)); b.addEventListener('click', () => { activeDiscipline = f.id; showAllResearch = false; filters.querySelectorAll('button').forEach(n => n.setAttribute('aria-pressed', String(n === b))); renderResearch($('catalogue-search').value); }); return b; }));
+    researchCards = researchRecords.map(r => { const c = makeCard(r, 'research'); c.dataset.discipline = r.disciplineId; return c; });
+    renderResearch($('catalogue-search').value);
+  } catch { $('research-list').replaceChildren(el('p', 'The research snapshot could not be loaded.', 'error-state')); }
+}
+$('catalogue-search').addEventListener('input', e => { showAllBooks = false; renderBooks(e.target.value); renderResearch(e.target.value); });
+$('show-all-research').addEventListener('click', () => { showAllResearch = true; renderResearch($('catalogue-search').value); });
+
+function renderPersonalShelf() {
+  updateSavedBadge();
+  const root = $('personal-list');
+  if (!saved.length) { root.replaceChildren(el('p', 'Your saved books and papers will gather here.', 'empty-state')); return; }
+  root.replaceChildren(...saved.map(item => {
+    const row = el('article', null, 'saved-item'); const copy = el('div'); copy.append(el('strong', item.title), el('small', item.authors || item.kind || 'Saved work'));
+    const actions = el('div', null, 'saved-actions'); const a = safeLink('Open', item.url, 'text-link'); if (a) actions.append(a);
+    const remove = el('button', 'Remove', 'text-button'); remove.type = 'button'; remove.addEventListener('click', () => { saved = saved.filter(x => x.id !== item.id); persistSaved(); }); actions.append(remove); row.append(copy, actions); return row;
+  }));
+}
+function shareUrl(kind) {
+  const u = new URL(location.href); u.hash = kind === 'shelf' ? 'personal-study' : 'book-hall';
+  if (kind === 'shelf' && saved.length) u.searchParams.set('shelf', btoa(unescape(encodeURIComponent(JSON.stringify(saved.map(x => ({ title: x.title, authors: x.authors, kind: x.kind, url: x.url })))))));
+  return u.href;
+}
+async function share(kind) { const url = shareUrl(kind); try { if (navigator.share) await navigator.share({ title: 'TDA Virtual Library', url }); else if (navigator.clipboard?.writeText) { await navigator.clipboard.writeText(url); toast('Share link copied.'); } else { window.prompt('Copy this link', url); } capture(kind === 'shelf' ? 'tda_shelf_shared' : 'tda_library_shared', { saved_count: kind === 'shelf' ? saved.length : undefined }); } catch (e) { if (e.name !== 'AbortError') toast('Could not open sharing. Copy the page URL instead.'); } }
+$('share-library').addEventListener('click', () => share('library'));
+$('share-shelf').addEventListener('click', () => share('shelf'));
+$('clear-shelf').addEventListener('click', () => { if (!saved.length) return; saved = []; persistSaved(); toast('Your saved shelf is clear.'); });
+try { $('private-note').value = localStorage.getItem(noteKey) || ''; } catch { /* private notes stay optional */ }
+$('private-note').addEventListener('input', e => { try { localStorage.setItem(noteKey, e.target.value); } catch { $('personal-status').textContent = 'This browser could not save the note.'; } });
+function loadSharedShelf() {
+  const value = new URLSearchParams(location.search).get('shelf'); if (!value) return;
+  try { const items = JSON.parse(decodeURIComponent(escape(atob(value)))); if (!Array.isArray(items)) return; $('personal-status').textContent = `Shared shelf · ${items.length} works. Saving them adds them to this device.`; const root = $('personal-list'); const shared = items.map((item, i) => { const row = el('article', null, 'saved-item'); const d = el('div'); d.append(el('strong', item.title), el('small', item.authors || item.kind || 'Shared work')); const b = el('button', 'Save here', 'button button-small button-outline'); b.type = 'button'; b.addEventListener('click', () => { if (!saved.some(x => x.id === `shared-${i}-${item.title}`)) saved.unshift({ ...item, id: `shared-${i}-${item.title}`, savedAt: new Date().toISOString() }); persistSaved(); toast('Saved to this device.'); }); row.append(d, b); return row; }); root.replaceChildren(...shared); } catch { $('personal-status').textContent = 'This shared shelf link could not be read.'; }
 }
 
-byId('place-search').addEventListener('submit', event => event.preventDefault());
-region.addEventListener('change', loadPlaces);
-query.addEventListener('input', () => {
-  visibleCount = 12;
-  renderPlaces();
-});
-more.addEventListener('click', () => {
-  const previousCount = placeList.children.length;
-  visibleCount += 12;
-  renderPlaces();
-  placeList.children[previousCount]?.querySelector('a')?.focus();
-});
-loadBooks();
-loadRegions();
-loadPlaces();
+// Accessible local-first analytics preferences.
+const dialog = $('analytics-consent');
+function consentStatus(v) { analyticsConsent = v; try { localStorage.setItem(consentKey, v); } catch {} if (v === 'yes') initAnalytics(); else { analytics?.opt_out_capturing?.(); analytics = null; } dialog.close(); }
+$('accept-analytics').addEventListener('click', () => consentStatus('yes'));
+$('reject-analytics').addEventListener('click', () => consentStatus('no'));
+$('privacy-settings').addEventListener('click', () => dialog.showModal());
+if (!analyticsConsent) setTimeout(() => { if (!dialog.open) dialog.showModal(); }, 800);
+initAnalytics();
+
+// Geographic Earth uses Natural Earth boundaries from the ISC-licensed world-atlas package.
+const canvas = $('earth-canvas'); const ctx = canvas.getContext('2d');
+let geoFeatures = []; let rotation = { lon: -18, lat: 20 }; let zoom = 1; let visits = []; let selectedVisit = null;
+const topoArcCache = new Map();
+function topoToFeatures(topology) {
+  const tr = topology.transform;
+  const decode = index => {
+    const rev = index < 0; const key = rev ? ~index : index;
+    if (!topoArcCache.has(key)) { let x = 0, y = 0; topoArcCache.set(key, topology.arcs[key].map(([dx,dy]) => { x += dx; y += dy; return [x * tr.scale[0] + tr.translate[0], y * tr.scale[1] + tr.translate[1]]; })); }
+    const arc = topoArcCache.get(key); return rev ? [...arc].reverse() : arc;
+  };
+  const ring = refs => refs.flatMap((r,i) => { const a = decode(r); return i ? a.slice(1) : a; });
+  const polygon = arcs => arcs.map(ring);
+  return topology.objects.countries.geometries.map(g => ({ type: g.type, coordinates: g.type === 'Polygon' ? polygon(g.arcs) : g.arcs.map(polygon) }));
+}
+function sizeCanvas() { const dpr = Math.min(devicePixelRatio || 1, 2); const rect = canvas.getBoundingClientRect(); canvas.width = Math.max(1, Math.round(rect.width * dpr)); canvas.height = Math.max(1, Math.round(rect.height * dpr)); ctx.setTransform(dpr,0,0,dpr,0,0); drawEarth(); }
+function project(lon, lat, cx, cy, radius) { const l = (lon + rotation.lon) * Math.PI/180, p = lat * Math.PI/180, rp = rotation.lat * Math.PI/180; const x = Math.cos(p)*Math.sin(l); const y = Math.sin(p)*Math.cos(rp)-Math.cos(p)*Math.cos(l)*Math.sin(rp); const z = Math.sin(p)*Math.sin(rp)+Math.cos(p)*Math.cos(l)*Math.cos(rp); return { x: cx + radius*x, y: cy - radius*y, z }; }
+function traceRing(points,cx,cy,r) { let open=false, last=null; for(const point of points){const q=project(point[0],point[1],cx,cy,r);if(q.z<-.015){open=false;last=null;continue;}if(!open){ctx.moveTo(q.x,q.y);open=true;}else if(last && Math.hypot(q.x-last.x,q.y-last.y)>r*.25){ctx.moveTo(q.x,q.y);}else ctx.lineTo(q.x,q.y);last=q;} }
+function drawEarth() {
+ const rect=canvas.getBoundingClientRect(); if(!rect.width||!ctx)return; const w=rect.width,h=rect.height,cx=w/2,cy=h/2,r=Math.min(w*.39,h*.43)*zoom;
+ ctx.clearRect(0,0,w,h);
+ const g=ctx.createRadialGradient(cx-r*.35,cy-r*.4,r*.08,cx,cy,r*1.12);g.addColorStop(0,'#2b4a4c');g.addColorStop(.7,'#193235');g.addColorStop(1,'#111a1b');ctx.fillStyle=g;ctx.beginPath();ctx.arc(cx,cy,r,0,Math.PI*2);ctx.fill();
+ ctx.save();ctx.beginPath();ctx.arc(cx,cy,r,0,Math.PI*2);ctx.clip();
+ ctx.strokeStyle='rgba(216,185,129,.13)';ctx.lineWidth=1;
+ for(let lat=-60;lat<=60;lat+=30){ctx.beginPath();for(let lon=-180;lon<=180;lon+=3){const q=project(lon,lat,cx,cy,r);if(q.z>0)ctx.lineTo(q.x,q.y);}ctx.stroke();}
+ for(let lon=-180;lon<180;lon+=30){ctx.beginPath();for(let lat=-88;lat<=88;lat+=3){const q=project(lon,lat,cx,cy,r);if(q.z>0)ctx.lineTo(q.x,q.y);}ctx.stroke();}
+ ctx.fillStyle='rgba(209,190,147,.72)';ctx.strokeStyle='rgba(245,222,177,.24)';ctx.lineWidth=.55;
+ for(const f of geoFeatures){const polys=f.type==='Polygon'?f.coordinates:f.coordinates.flat();for(const poly of polys){ctx.beginPath();for(const ring of poly)traceRing(ring,cx,cy,r);ctx.fill();ctx.stroke();}}
+ for(const v of visits){const q=project(v.longitude,v.latitude,cx,cy,r);if(q.z<0)continue;ctx.beginPath();ctx.arc(q.x,q.y,v===selectedVisit?5:3.5,0,Math.PI*2);ctx.fillStyle=v===selectedVisit?'#ffe0a6':'#f3c77b';ctx.fill();ctx.lineWidth=2;ctx.strokeStyle='rgba(24,20,15,.8)';ctx.stroke();}
+ ctx.restore();ctx.strokeStyle='rgba(241,216,167,.42)';ctx.lineWidth=1;ctx.beginPath();ctx.arc(cx,cy,r,0,Math.PI*2);ctx.stroke();
+}
+function venueMatches(){const q=fold($('tour-search').value);return visits.filter(v=>!q||fold(`${v.name} ${v.locality} ${v.country}`).includes(q));}
+function showVenue(v){selectedVisit=v;const detail=$('venue-detail');detail.hidden=false;detail.replaceChildren(el('p',v.country+' · '+v.locality,'eyebrow'),el('h3',v.name),el('p',v.address,'venue-address'));const source=safeLink('Verification source ↗',v.sourceUrl,'text-link');const tour=safeLink('Enter the 360° tour ↗',v.visitUrl,'button');const cat=safeLink('Library catalogue',v.catalogueUrl,'text-link');if(source)detail.append(source);if(tour){tour.addEventListener('click',()=>capture('tda_venue_tour_opened',{country:v.country}));detail.append(tour);}if(cat)detail.append(cat);drawEarth();}
+function renderVenues(){const list=$('venue-list'),matches=venueMatches();$('venue-result-count').textContent=String(matches.length);list.replaceChildren(...matches.map(v=>{const b=el('button',null,'venue-row');b.type='button';b.setAttribute('aria-pressed',String(v===selectedVisit));b.append(el('strong',v.name),el('span',`${v.locality} · ${v.country}`));b.addEventListener('click',()=>{showVenue(v);list.querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',String(x===b)));});return b;}));if(!matches.length)list.append(el('p','No verified visits match that search.','empty-state'));}
+$('tour-search').addEventListener('input',renderVenues);
+let pointer=null;
+canvas.addEventListener('pointerdown',e=>{pointer={x:e.clientX,y:e.clientY,moved:false};canvas.setPointerCapture(e.pointerId);});
+canvas.addEventListener('pointermove',e=>{if(!pointer)return;const dx=e.clientX-pointer.x,dy=e.clientY-pointer.y;if(Math.abs(dx)+Math.abs(dy)>2)pointer.moved=true;rotation.lon+=dx*.45;rotation.lat=Math.max(-65,Math.min(65,rotation.lat-dy*.35));pointer.x=e.clientX;pointer.y=e.clientY;drawEarth();});
+canvas.addEventListener('pointerup',e=>{if(pointer&&!pointer.moved){const rect=canvas.getBoundingClientRect(),w=rect.width,h=rect.height,cx=w/2,cy=h/2,r=Math.min(w*.39,h*.43)*zoom;let best=null,distance=18;for(const v of venueMatches()){const q=project(v.longitude,v.latitude,cx,cy,r);const d=Math.hypot(q.x-e.clientX+rect.left,q.y-e.clientY+rect.top);if(q.z>0&&d<distance){best=v;distance=d;}}if(best)showVenue(best);}pointer=null;});
+canvas.addEventListener('wheel',e=>{e.preventDefault();zoom=Math.max(.75,Math.min(1.45,zoom+(e.deltaY<0?.08:-.08)));drawEarth();},{passive:false});
+canvas.addEventListener('keydown',e=>{if(e.key==='ArrowLeft')rotation.lon-=8;else if(e.key==='ArrowRight')rotation.lon+=8;else if(e.key==='ArrowUp')rotation.lat=Math.min(65,rotation.lat+8);else if(e.key==='ArrowDown')rotation.lat=Math.max(-65,rotation.lat-8);else return;e.preventDefault();drawEarth();});
+document.querySelectorAll('[data-globe]').forEach(b=>b.addEventListener('click',()=>{const a=b.dataset.globe;if(a==='zoom-in')zoom=Math.min(1.45,zoom+.12);if(a==='zoom-out')zoom=Math.max(.75,zoom-.12);if(a==='reset'){zoom=1;rotation={lon:-18,lat:20};}drawEarth();}));
+async function loadWorld(){try{const [topo,tours]=await Promise.all([json('content/maps/countries-110m.topo.json'),json('content/places/virtual-tours.json')]);geoFeatures=topoToFeatures(topo);visits=tours.venues.filter(v=>v.visitStatus==='verified_available'&&Number.isFinite(v.latitude)&&Number.isFinite(v.longitude));$('tour-total').textContent=String(visits.length);$('world-count').textContent=String(visits.length);$('globe-summary').textContent=`${visits.length} source-checked tours · Coordinates locate the venues; select a marker or list entry to visit.`;renderVenues();sizeCanvas();if(visits.length)showVenue(visits[0]);}catch(e){$('globe-summary').textContent='The map or verified tour list could not be loaded.';console.error(e);}}
+new ResizeObserver(sizeCanvas).observe(canvas);
+
+// Public-library locations remain a separate address directory.
+let regions={}, places=[], visible=12, selectedRegion='SYD', loadedRegions=new Map();
+const sourceUrl='https://www.imls.gov/research-evaluation/surveys/public-libraries-survey-pls';
+function renderPlaces(){const q=fold($('query').value.trim());const matches=places.filter(p=>!q||fold(`${p.name} ${p.area}`).includes(q));$('place-status').textContent=`${fmt(matches.length)} ${matches.length===1?'place':'places'} in this region`;$('places-list').replaceChildren(...matches.slice(0,visible).map(p=>{const li=el('li',null,'place-card');li.append(el('h3',p.name),el('p',p.area));const a=safeLink(p.website?'Visit website':'Find on map',p.website||`https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(`${p.name}, ${p.area}`)}`,'text-link');if(a)li.append(a);if(selectedRegion==='SYD'&&p.kind==='library'){const c=safeLink('Browse catalogue','https://library.cityofsydney.nsw.gov.au/Montage/Default.aspx','text-link');if(c)li.append(c);}return li;}));$('more-places').hidden=matches.length<=visible;const sourceNodes=selectedRegion==='SYD'?[document.createTextNode('Sydney starting set · '),safeLink('City of Sydney libraries','https://www.cityofsydney.nsw.gov.au/libraries'),document.createTextNode(' · '),safeLink('Kinokuniya','https://kinokuniya.com.au/')]:[document.createTextNode(`IMLS FY 2024 public-library address directory · ${fmt(regions.total)} U.S. locations · `),safeLink('Source and survey','https://www.imls.gov/research-evaluation/surveys/public-libraries-survey-pls'),document.createTextNode(' · Verify hours and services on the venue site.')];$('place-source').replaceChildren(...sourceNodes.filter(Boolean));}
+async function loadRegion(){selectedRegion=$('region').value;visible=12;$('place-status').textContent='Loading places…';try{if(!loadedRegions.has(selectedRegion)){const raw=await json(`content/places/${selectedRegion==='SYD'?'sydney':selectedRegion}.json`);let arr;if(selectedRegion==='SYD')arr=raw;else arr=raw.map(row=>Array.isArray(row)?{name:row[1],area:[row[2],row[3],selectedRegion,row[4]].filter(Boolean).join(', ')}:row);loadedRegions.set(selectedRegion,arr);}places=loadedRegions.get(selectedRegion);renderPlaces();}catch{$('place-status').textContent='Could not load places for this region.';}}
+async function loadRegions(){try{regions=await json('content/places/index.json');regions.total=Object.values(regions).reduce((n,x)=>n+x,0);$('directory-total').textContent=fmt(regions.total);const group=el('optgroup');group.label='United States and territories';Object.keys(regions).sort((a,b)=>(stateNames[a]||a).localeCompare(stateNames[b]||b)).forEach(code=>{const o=el('option',stateNames[code]||code);o.value=code;group.append(o);});$('region').append(group);await loadRegion();}catch{$('directory-total').textContent='Unavailable';}}
+$('place-search').addEventListener('submit',e=>e.preventDefault());$('region').addEventListener('change',loadRegion);$('query').addEventListener('input',()=>{visible=12;renderPlaces();});$('more-places').addEventListener('click',()=>{visible+=12;renderPlaces();});
+$('personal-study').addEventListener('mouseenter',()=>capture('tda_study_section_viewed'),{once:true});
+loadBooks();loadResearch();loadWorld();loadRegions();renderPersonalShelf();loadSharedShelf();
