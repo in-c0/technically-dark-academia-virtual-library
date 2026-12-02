@@ -1,0 +1,9 @@
+{
+  "name": "tda-refresh",
+  "main": "index.js",
+  "compatibility_date": "2026-11-01",
+  "triggers": { "crons": ["17 19 * * *"] },
+  "vars": { "PAGES_PROJECT": "tda-virtual-library" },
+  "observability": { "enabled": true }
+  // secrets: CF_API_TOKEN, CF_ACCOUNT_ID (set with `wrangler secret put`, never committed)
+}

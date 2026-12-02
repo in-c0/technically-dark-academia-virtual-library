@@ -12,7 +12,8 @@ await mkdir(out, { recursive: true });
 for (const file of ['library.css', 'state-names.js']) {
   await cp(resolve(root, file), resolve(out, file));
 }
-const html = (await readFile(resolve(root, 'index.html'), 'utf8'))
+// The source-led directory app lives at /classic/ since v2 took the root (see scripts/build.sh).
+const html = (await readFile(resolve(root, 'classic/index.html'), 'utf8'))
   .replace('<meta charset="utf-8">', `<meta charset="utf-8">\n  <meta name="build-version" content="${buildId}">`)
   .replace('href="library.css"', `href="library.css?v=${buildId}"`)
   .replace('src="library.js"', `src="library.js?v=${buildId}"`);
