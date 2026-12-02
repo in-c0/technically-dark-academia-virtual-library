@@ -18,6 +18,7 @@ try {
     assert.equal(await page.locator('#book-total').textContent(), '19');
     assert.equal(await page.locator('#paper-total').textContent(), '41');
     assert.equal(await page.locator('#tour-total').textContent(), '7');
+    assert.ok(!(await page.locator('#region option').allTextContents()).includes('total'));
     assert.ok(await page.locator('#earth-canvas').evaluate(c => c.width > 0));
     await page.locator('.book-title-button').first().click();
     assert.ok(page.url().includes('/book/the-german-ward'));
@@ -31,7 +32,12 @@ try {
     assert.equal(await page.locator('#venue-result-count').textContent(), '1');
     await page.locator('.venue-row').first().click();
     assert.ok(page.url().includes('/place/qatar-national-library'));
-    if (viewport.width < 650) await page.locator('#atlas-view-toggle').click();
+    assert.equal(await page.locator('#atlas-view-toggle').isVisible(), viewport.width < 650);
+    if (viewport.width < 650) {
+      await page.locator('#atlas-view-toggle').click();
+      assert.equal(await page.locator('.globe-panel').isVisible(), false);
+      assert.equal(await page.locator('.venue-panel').isVisible(), true);
+    }
     await page.screenshot({ path: `/tmp/tda-${viewport.width}.png`, fullPage: true });
     await page.close();
   }

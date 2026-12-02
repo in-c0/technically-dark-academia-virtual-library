@@ -31,4 +31,6 @@ for (const v of tours.venues) {
 const directory = await read('content/places/index.json');
 const total = Object.values(directory).reduce((n, x) => n + x, 0);
 assert.ok(total > 0, 'directory has addresses');
+assert.equal(Object.keys(directory).length, 56, '56 U.S. jurisdictions are represented');
+assert.ok(Object.keys(directory).every(code => /^[A-Z]{2}$/.test(code)), 'directory keys are jurisdiction codes, not aggregate rows');
 console.log(JSON.stringify({ chartBackedBooks: books.books.length, researchRecords: research.totalRecords, disciplines: research.disciplines.length, verifiedVirtualTours: tours.venues.length, separateUsLibraryAddresses: total }, null, 2));
