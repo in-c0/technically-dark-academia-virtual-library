@@ -38,6 +38,28 @@ for (const sh of venue?.shelves || []) {
   venueShelves.push({ id: sh.id, title: sh.title, items, section: null });
 }
 snap.shelves = [...snap.shelves, ...venueShelves];
+// Cover language check: a work-level cover can belong to any edition (V2 showed a Greek cover for an English book).
+// For every shelf book whose cover is a work cover, find the edition that owns the cover; if it is not English, use an
+// English edition's cover, else none (the UI draws a text cover).
+const coverFix = {};
+await Promise.all(Object.values(snap.books).filter((b) => b.cover?.of === "work" && b.ol && snap.shelves.some((x) => x.items.includes(b.id))).map(async (b) => {
+  const j = await F.getJSON(`https://openlibrary.org${b.ol}/editions.json?limit=100`, { source: "openlibrary-editions", timeout: 25000 });
+  const eds = j?.entries || []; if (!eds.length) return;
+  const own = eds.find((e) => (e.covers || []).includes(b.cover.i));
+  const eng = (e) => (e.languages || []).some((l) => l.key === "/languages/eng");
+  const nt = (t) => String(t || "").toLowerCase().replace(/[^a-z0-9]+/g, " ").trim();
+  // keep when the cover's edition is English, or carries no language but the same (Latin-script) title as the book
+  if (!own || eng(own) || (!(own.languages || []).length && nt(own.title) && nt(own.title) === nt(b.t))) return;
+  const alt = eds.find((e) => eng(e) && (e.covers || []).some((c) => c > 0));
+  coverFix[b.id] = alt ? { i: alt.covers.find((c) => c > 0), of: "edition", ed: alt.key } : null;
+}));
+// Venue books: Open Library cover for the shop's exact ISBN, if one exists (checked, not assumed).
+await Promise.all(Object.values(snap.books).filter((b) => b.why === "venue").map(async (b) => {
+  const j = await F.getJSON(`https://openlibrary.org/isbn/${b.isbn}.json`, { source: "openlibrary-isbn", timeout: 20000 });
+  if (!j) return; // unknown, not "no cover"
+  const c = (j.covers || []).find((x) => x > 0);
+  coverFix[b.id] = c ? { i: c, of: "isbn" } : null;
+}));
 const [L, W] = await Promise.all([collectLiving3(F, snap, { contact, log: (m) => console.log(m), extraSubjects }), collectWing3(F, { wings: WINGS, questions, contact })]);
 clearTimeout(timer);
 const all = { ...L.papers, ...W.papers };
@@ -53,7 +75,7 @@ const papers = Object.fromEntries([...used].filter((id) => all[id]).map((id) => 
 const subj = {}; for (const id of Object.keys(L.livingBooks3)) subj[id] = (snap.books[id]?.subj || []).slice(0, 6);
 const out = { schema: 3, generatedAt: new Date().toISOString(), tookMs: Date.now() - t0, sources: Object.entries(F.stats).map(([id, s]) => ({ id, ...s })),
   questionsMeta: { checkedOn: questions.checkedOn, method: questions.method, license: questions.license },
-  topics: L.topics, auSubjects: auSubj, venue, livingBooks3: L.livingBooks3, subj, questions: W.questions, debates: W.debates, cross: W.cross, tree: W.tree, papers };
+  topics: L.topics, auSubjects: auSubj, venue, coverFix, livingBooks3: L.livingBooks3, subj, questions: W.questions, debates: W.debates, cross: W.cross, tree: W.tree, papers };
 const shelfN = new Set(snap.shelves.flatMap((s) => s.items)).size;
 const cov = Object.keys(out.livingBooks3).length;
 console.log(JSON.stringify({ shelfBooks: shelfN, living: cov, own: Object.values(out.livingBooks3).filter((x) => x.own).length, topics: Object.keys(out.topics).length, papers: Object.keys(papers).length, questions: out.questions.length, debates: Object.values(out.debates).flat().length, cross: Object.values(out.cross).flat().length, tookMs: out.tookMs, sources: out.sources, fails: logs.length }));
