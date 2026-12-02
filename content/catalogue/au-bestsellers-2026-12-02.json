@@ -652,46 +652,6 @@
       }
     },
     {
-      "id": "atomic-habits",
-      "title": "Atomic Habits",
-      "authors": [
-        "James Clear"
-      ],
-      "shelf": "Personal Development",
-      "placement": "familiar",
-      "edition": {
-        "format": "print",
-        "isbn13": "9781847941831"
-      },
-      "chartEvidenceIds": [],
-      "editionLinks": [
-        {
-          "provider": "Harry Hartog",
-          "kind": "bookseller",
-          "url": "https://www.harryhartog.com.au/products/atomic-habits-james-clear-9781847941831",
-          "verification": "http_200_and_edition_match"
-        },
-        {
-          "provider": "Penguin Books Australia",
-          "kind": "publisher",
-          "url": "https://www.penguin.com.au/books/atomic-habits-9781847941831",
-          "verification": "http_200_and_edition_match"
-        },
-        {
-          "provider": "Readings",
-          "kind": "bookseller",
-          "url": "https://www.readings.com.au/product/9781847941831/atomic-habits--james-clear--2018--9781847941831",
-          "verification": "http_200_and_edition_match"
-        }
-      ],
-      "coverReference": {
-        "sourcePageUrl": "https://www.penguin.com.au/books/atomic-habits-9781847941831",
-        "imageReferenceUrl": "https://cdn2.penguin.com.au/covers/400/9781847941831.jpg",
-        "provider": "Penguin Books Australia",
-        "displayPermission": "unverified"
-      }
-    },
-    {
       "id": "the-let-them-theory",
       "title": "The Let Them Theory",
       "authors": [
@@ -756,6 +716,49 @@
         "provider": "Harry Hartog",
         "displayPermission": "unverified"
       }
+    }
+  ],
+  "excludedRecords": [
+    {
+      "id": "atomic-habits",
+      "title": "Atomic Habits",
+      "authors": [
+        "James Clear"
+      ],
+      "shelf": "Personal Development",
+      "placement": "familiar",
+      "edition": {
+        "format": "print",
+        "isbn13": "9781847941831"
+      },
+      "chartEvidenceIds": [],
+      "editionLinks": [
+        {
+          "provider": "Harry Hartog",
+          "kind": "bookseller",
+          "url": "https://www.harryhartog.com.au/products/atomic-habits-james-clear-9781847941831",
+          "verification": "http_200_and_edition_match"
+        },
+        {
+          "provider": "Penguin Books Australia",
+          "kind": "publisher",
+          "url": "https://www.penguin.com.au/books/atomic-habits-9781847941831",
+          "verification": "http_200_and_edition_match"
+        },
+        {
+          "provider": "Readings",
+          "kind": "bookseller",
+          "url": "https://www.readings.com.au/product/9781847941831/atomic-habits--james-clear--2018--9781847941831",
+          "verification": "http_200_and_edition_match"
+        }
+      ],
+      "coverReference": {
+        "sourcePageUrl": "https://www.penguin.com.au/books/atomic-habits-9781847941831",
+        "imageReferenceUrl": "https://cdn2.penguin.com.au/covers/400/9781847941831.jpg",
+        "provider": "Penguin Books Australia",
+        "displayPermission": "unverified"
+      },
+      "exclusionReason": "No dated bestseller chart evidence was found in this source snapshot."
     }
   ]
 }

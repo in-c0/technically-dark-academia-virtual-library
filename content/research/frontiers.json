@@ -1,0 +1,1050 @@
+{
+  "schemaVersion": 1,
+  "source": "OpenAlex Works API",
+  "sourceDocs": "https://docs.openalex.org/api-entities/works",
+  "retrievedOn": "2026-12-02",
+  "publicationDateFrom": "2024-01-01",
+  "method": "Ten topical text queries, newest first, max five per topic; OpenAlex marks an open-access location. This is a discovery sample, not a ranking or quality assessment.",
+  "totalRecords": 41,
+  "disciplines": [
+    {
+      "id": "artificial-intelligence",
+      "name": "Artificial Intelligence",
+      "query": "artificial intelligence reasoning world models",
+      "recordsReturned": 4,
+      "records": [
+        {
+          "id": "W7241656715",
+          "title": "From data to informed decisions: a multi-phase perspective of data curation in digital servitization",
+          "authors": [
+            "Simone Paglialonga",
+            "Mario Rapaccini",
+            "Maria Spadafora",
+            "Paul Matthyssens"
+          ],
+          "publicationDate": "2026-12-02",
+          "year": 2026,
+          "type": "article",
+          "doi": "https://doi.org/10.1108/josm-12-2025-0690",
+          "openAlexUrl": "https://openalex.org/W7241656715",
+          "sourceName": "Journal of service management",
+          "sourceUrl": null,
+          "landingPageUrl": "https://doi.org/10.1108/josm-12-2025-0690",
+          "pdfUrl": "https://www.emerald.com/josm/article-pdf/doi/10.1108/JOSM-12-2025-0690/12010402/josm-12-2025-0690en.pdf",
+          "openAccessStatus": "hybrid",
+          "license": "cc-by",
+          "citedByCount": 0,
+          "disciplineId": "artificial-intelligence",
+          "evidenceNote": "OpenAlex lists an open-access location; verify the copy's terms on the source page."
+        },
+        {
+          "id": "W7147026398",
+          "title": "An inductive learning intervention to improve news veracity discernment.",
+          "authors": [
+            "Ariana Modirrousta-Galian",
+            "Tina Seabrooke",
+            "Yaniv Hanoch",
+            "Nicholas J. Kelley",
+            "Philip Anthony Higham"
+          ],
+          "publicationDate": "2026-12-01",
+          "year": 2026,
+          "type": "article",
+          "doi": "https://doi.org/10.1037/xap0000580",
+          "openAlexUrl": "https://openalex.org/W7147026398",
+          "sourceName": "Journal of Experimental Psychology Applied",
+          "sourceUrl": null,
+          "landingPageUrl": "https://doi.org/10.1037/xap0000580",
+          "pdfUrl": "https://psycnet.apa.org/fulltext/2027-66957-001.pdf",
+          "openAccessStatus": "hybrid",
+          "license": "cc-by",
+          "citedByCount": 3,
+          "disciplineId": "artificial-intelligence",
+          "evidenceNote": "OpenAlex lists an open-access location; verify the copy's terms on the source page."
+        },
+        {
+          "id": "W7160983912",
+          "title": "Generative AI for visualizing highway construction hazards through synthetic images and temporal sequences",
+          "authors": [
+            "Trevor Neece",
+            "Mason Smetana",
+            "Lev Khazanovich"
+          ],
+          "publicationDate": "2026-12-01",
+          "year": 2026,
+          "type": "article",
+          "doi": "https://doi.org/10.1108/ci-04-2026-0175",
+          "openAlexUrl": "https://openalex.org/W7160983912",
+          "sourceName": "Construction Innovation",
+          "sourceUrl": null,
+          "landingPageUrl": "https://doi.org/10.1108/ci-04-2026-0175",
+          "pdfUrl": "https://www.emerald.com/ci/article-pdf/doi/10.1108/CI-04-2026-0175/12008825/ci-04-2026-0175en.pdf",
+          "openAccessStatus": "hybrid",
+          "license": "cc-by",
+          "citedByCount": 1,
+          "disciplineId": "artificial-intelligence",
+          "evidenceNote": "OpenAlex lists an open-access location; verify the copy's terms on the source page."
+        },
+        {
+          "id": "W7161801542",
+          "title": "The Role of Scientific Empathy and Learning Preferences in Shaping Innovative and Sustainable Learning in European Higher Education",
+          "authors": [
+            "Andreja Abina",
+            "Aleksander Zidanšek",
+            "Alenka Temeljotov Salaj",
+            "Mara Gabriela Diaconu",
+            "Cristina Canal",
+            "Francesco Tampieri",
+            "Anton Nikiforov",
+            "Rino Morent"
+          ],
+          "publicationDate": "2026-12-01",
+          "year": 2026,
+          "type": "article",
+          "doi": "https://doi.org/10.13044/j.sdewes.d14.0726",
+          "openAlexUrl": "https://openalex.org/W7161801542",
+          "sourceName": "Journal of Sustainable Development of Energy Water and Environment Systems",
+          "sourceUrl": null,
+          "landingPageUrl": "https://doi.org/10.13044/j.sdewes.d14.0726",
+          "pdfUrl": null,
+          "openAccessStatus": "gold",
+          "license": "cc-by",
+          "citedByCount": 0,
+          "disciplineId": "artificial-intelligence",
+          "evidenceNote": "OpenAlex lists an open-access location; verify the copy's terms on the source page."
+        }
+      ]
+    },
+    {
+      "id": "life-sciences",
+      "name": "Life Sciences",
+      "query": "regenerative biology cellular reprogramming aging",
+      "recordsReturned": 5,
+      "records": [
+        {
+          "id": "W7140276244",
+          "title": "Pathophysiology-guided biomarkers and therapeutics for precision trauma medicine in polytrauma with musculoskeletal injuries",
+          "authors": [
+            "Rex Jeya Rajkumar Samdavid Thanapaul",
+            "Manoj Govindarajulu",
+            "Chetan Y. Pundkar",
+            "Peethambaran Arun"
+          ],
+          "publicationDate": "2026-12-01",
+          "year": 2026,
+          "type": "review",
+          "doi": "https://doi.org/10.1016/j.mmr.2026.100014",
+          "openAlexUrl": "https://openalex.org/W7140276244",
+          "sourceName": "Military Medical Research",
+          "sourceUrl": null,
+          "landingPageUrl": "https://doi.org/10.1016/j.mmr.2026.100014",
+          "pdfUrl": null,
+          "openAccessStatus": "diamond",
+          "license": "cc-by",
+          "citedByCount": 5,
+          "disciplineId": "life-sciences",
+          "evidenceNote": "OpenAlex lists an open-access location; verify the copy's terms on the source page."
+        },
+        {
+          "id": "W7128500896",
+          "title": "Mapping the human cardiac histone proteoform landscape",
+          "authors": [
+            "Zhan Gao",
+            "Isabella R. Clemmer",
+            "Hsin‐Ju Chan",
+            "Kwame Osei",
+            "Holden T. Rogers",
+            "Sean J. McIlwain",
+            "Thomas S. Weir",
+            "Matthew S. Fischer"
+          ],
+          "publicationDate": "2026-11-30",
+          "year": 2026,
+          "type": "article",
+          "doi": "https://doi.org/10.1038/s41467-026-79511-8",
+          "openAlexUrl": "https://openalex.org/W7128500896",
+          "sourceName": "Nature Communications",
+          "sourceUrl": null,
+          "landingPageUrl": "https://doi.org/10.1038/s41467-026-79511-8",
+          "pdfUrl": null,
+          "openAccessStatus": "gold",
+          "license": "cc-by-nc-nd",
+          "citedByCount": 1,
+          "disciplineId": "life-sciences",
+          "evidenceNote": "OpenAlex lists an open-access location; verify the copy's terms on the source page."
+        },
+        {
+          "id": "W7225766082",
+          "title": "The molecular pathology of the ALS-related G376D TARDBP mutation in iPSC-derived motor neurons",
+          "authors": [
+            "Viviana Mosca"
+          ],
+          "publicationDate": "2026-11-30",
+          "year": 2026,
+          "type": "dissertation",
+          "doi": null,
+          "openAlexUrl": "https://openalex.org/W7225766082",
+          "sourceName": "IRIS UniPA (University of Palermo)",
+          "sourceUrl": null,
+          "landingPageUrl": "https://hdl.handle.net/10447/721289",
+          "pdfUrl": "https://iris.unipa.it/bitstream/10447/721289/2/Phd%20Thesis%20Viviana%20Mosca%20revisione%20finale_compressed.pdf",
+          "openAccessStatus": "green",
+          "license": "other-oa",
+          "citedByCount": 0,
+          "disciplineId": "life-sciences",
+          "evidenceNote": "OpenAlex lists an open-access location; verify the copy's terms on the source page."
+        },
+        {
+          "id": "W7239432230",
+          "title": "Beyond biofilms: Mitochondrial DNA as a central regulator of caries progression and reparative failure in early childhood caries",
+          "authors": [
+            "Laresh Naresh Mistry"
+          ],
+          "publicationDate": "2026-11-30",
+          "year": 2026,
+          "type": "article",
+          "doi": "https://doi.org/10.6026/973206300228407",
+          "openAlexUrl": "https://openalex.org/W7239432230",
+          "sourceName": "Bioinformation",
+          "sourceUrl": null,
+          "landingPageUrl": "https://doi.org/10.6026/973206300228407",
+          "pdfUrl": "https://www.bioinformation.net/022/973206300228407.pdf",
+          "openAccessStatus": "hybrid",
+          "license": "cc-by",
+          "citedByCount": 0,
+          "disciplineId": "life-sciences",
+          "evidenceNote": "OpenAlex lists an open-access location; verify the copy's terms on the source page."
+        },
+        {
+          "id": "W7240923585",
+          "title": "Circular RNAs: from functional mechanisms to diagnostic and therapeutic targets",
+          "authors": [
+            "Linghui Tan",
+            "Runing Qiu",
+            "Chandra Sugiarto Wijaya",
+            "Hongchuan Jin",
+            "Liyuan Zhu",
+            "Jingfeng Luo"
+          ],
+          "publicationDate": "2026-11-30",
+          "year": 2026,
+          "type": "review",
+          "doi": "https://doi.org/10.1038/s41392-026-03105-5",
+          "openAlexUrl": "https://openalex.org/W7240923585",
+          "sourceName": "Signal Transduction and Targeted Therapy",
+          "sourceUrl": null,
+          "landingPageUrl": "https://doi.org/10.1038/s41392-026-03105-5",
+          "pdfUrl": "https://www.nature.com/articles/s41392-026-03105-5.pdf",
+          "openAccessStatus": "gold",
+          "license": "cc-by-nc-nd",
+          "citedByCount": 0,
+          "disciplineId": "life-sciences",
+          "evidenceNote": "OpenAlex lists an open-access location; verify the copy's terms on the source page."
+        }
+      ]
+    },
+    {
+      "id": "physics-cosmology",
+      "name": "Physics & Cosmology",
+      "query": "quantum information cosmology physics",
+      "recordsReturned": 5,
+      "records": [
+        {
+          "id": "W7236973651",
+          "title": "SPECTRAL LAGS AS A PROBE OF THE PROMPT EMISSION PHYSICS IN GAMMA-RAY BURSTS",
+          "authors": [
+            "CLAUDIA MARAVENTANO"
+          ],
+          "publicationDate": "2026-12-01",
+          "year": 2026,
+          "type": "dissertation",
+          "doi": null,
+          "openAlexUrl": "https://openalex.org/W7236973651",
+          "sourceName": "IRIS UniPA (University of Palermo)",
+          "sourceUrl": null,
+          "landingPageUrl": "https://hdl.handle.net/10447/721923",
+          "pdfUrl": "https://iris.unipa.it/bitstream/10447/721923/2/Tesi_phd_Claudia.pdf",
+          "openAccessStatus": "green",
+          "license": "other-oa",
+          "citedByCount": 0,
+          "disciplineId": "physics-cosmology",
+          "evidenceNote": "OpenAlex lists an open-access location; verify the copy's terms on the source page."
+        },
+        {
+          "id": "W4290857872",
+          "title": "A Concise Course in String Theory",
+          "authors": [
+            "Satoshi Nawata",
+            "Daisuke Yokoyama",
+            "Runkai Tao"
+          ],
+          "publicationDate": "2026-11-30",
+          "year": 2026,
+          "type": "book",
+          "doi": "https://doi.org/10.1142/15165",
+          "openAlexUrl": "https://openalex.org/W4290857872",
+          "sourceName": "arXiv",
+          "sourceUrl": null,
+          "landingPageUrl": "https://arxiv.org/abs/2208.05179",
+          "pdfUrl": "https://arxiv.org/pdf/2208.05179",
+          "openAccessStatus": "green",
+          "license": "cc-by",
+          "citedByCount": 0,
+          "disciplineId": "physics-cosmology",
+          "evidenceNote": "OpenAlex lists an open-access location; verify the copy's terms on the source page."
+        },
+        {
+          "id": "W4416610417",
+          "title": "Quantum-information bounds on black-hole evaporation and de Sitter expansion",
+          "authors": [
+            "Rong-Gen Cai",
+            "Li Hu",
+            "Shao-Jiang Wang"
+          ],
+          "publicationDate": "2026-11-30",
+          "year": 2026,
+          "type": "article",
+          "doi": "https://doi.org/10.1088/1572-9494/aec7b1",
+          "openAlexUrl": "https://openalex.org/W4416610417",
+          "sourceName": "Communications in Theoretical Physics",
+          "sourceUrl": null,
+          "landingPageUrl": "https://doi.org/10.1088/1572-9494/aec7b1",
+          "pdfUrl": "https://iopscience.iop.org/article/10.1088/1572-9494/aec7b1/pdf",
+          "openAccessStatus": "bronze",
+          "license": null,
+          "citedByCount": 1,
+          "disciplineId": "physics-cosmology",
+          "evidenceNote": "OpenAlex lists an open-access location; verify the copy's terms on the source page."
+        },
+        {
+          "id": "W7117979079",
+          "title": "Relativistic Lindblad description of the electron’s radiative dynamics",
+          "authors": [
+            "Andre G. Campos",
+            "Karen Z. Hatsagortsyan",
+            "Christoph H. Keitel"
+          ],
+          "publicationDate": "2026-11-30",
+          "year": 2026,
+          "type": "article",
+          "doi": "https://doi.org/10.1103/zw6b-bmm1",
+          "openAlexUrl": "https://openalex.org/W7117979079",
+          "sourceName": "arXiv",
+          "sourceUrl": null,
+          "landingPageUrl": "http://arxiv.org/abs/2512.24341",
+          "pdfUrl": "https://arxiv.org/pdf/2512.24341",
+          "openAccessStatus": "green",
+          "license": "cc-by-nc-nd",
+          "citedByCount": 0,
+          "disciplineId": "physics-cosmology",
+          "evidenceNote": "OpenAlex lists an open-access location; verify the copy's terms on the source page."
+        },
+        {
+          "id": "W7128647366",
+          "title": "Gravitational wave background from intermediate mass black holes in AGN disks",
+          "authors": [
+            "Chiara M. F. Mingarelli"
+          ],
+          "publicationDate": "2026-11-30",
+          "year": 2026,
+          "type": "article",
+          "doi": "https://doi.org/10.1103/mhpq-hp7w",
+          "openAlexUrl": "https://openalex.org/W7128647366",
+          "sourceName": "arXiv",
+          "sourceUrl": null,
+          "landingPageUrl": "http://arxiv.org/abs/2602.09217",
+          "pdfUrl": "https://arxiv.org/pdf/2602.09217",
+          "openAccessStatus": "green",
+          "license": "cc-by",
+          "citedByCount": 2,
+          "disciplineId": "physics-cosmology",
+          "evidenceNote": "OpenAlex lists an open-access location; verify the copy's terms on the source page."
+        }
+      ]
+    },
+    {
+      "id": "materials-science",
+      "name": "Materials Science",
+      "query": "advanced materials solid state battery",
+      "recordsReturned": 4,
+      "records": [
+        {
+          "id": "W7112178875",
+          "title": "A digital twin system for retail inventory & sales management : From conceptual architecture to a functional AI-enhanced prototype",
+          "authors": [
+            "Isuru Indrajith Kaldera Hollupathirage"
+          ],
+          "publicationDate": "2026-12-01",
+          "year": 2026,
+          "type": "dissertation",
+          "doi": "https://doi.org/10.5281/zenodo.20236598",
+          "openAlexUrl": "https://openalex.org/W7112178875",
+          "sourceName": "LUTPub (LUT University)",
+          "sourceUrl": null,
+          "landingPageUrl": "https://lutpub.lut.fi/handle/10024/170818",
+          "pdfUrl": "https://lutpub.lut.fi/bitstream/10024/170818/1/Mastersthesis_Hollupathirage_Isuru.pdf",
+          "openAccessStatus": "green",
+          "license": "other-oa",
+          "citedByCount": 1,
+          "disciplineId": "materials-science",
+          "evidenceNote": "OpenAlex lists an open-access location; verify the copy's terms on the source page."
+        },
+        {
+          "id": "W7213538494",
+          "title": "Comparative analysis of powertrains based on Well-to-Wheel efficiency metrics",
+          "authors": [
+            "DAN MIHAI FILIMON",
+            "Constantin-Cosmin Danci",
+            "V Teodorașcu",
+            "Nicolae Vlad Burnete",
+            "Nicolae Burnete"
+          ],
+          "publicationDate": "2026-12-01",
+          "year": 2026,
+          "type": "article",
+          "doi": "https://doi.org/10.56958/jesi.2026.11.1.93",
+          "openAlexUrl": "https://openalex.org/W7213538494",
+          "sourceName": "Journal of Engineering Sciences and Innovation",
+          "sourceUrl": null,
+          "landingPageUrl": "https://doi.org/10.56958/jesi.2026.11.1.93",
+          "pdfUrl": "https://doi.org/10.56958/jesi.2026.11.1.93",
+          "openAccessStatus": "bronze",
+          "license": null,
+          "citedByCount": 0,
+          "disciplineId": "materials-science",
+          "evidenceNote": "OpenAlex lists an open-access location; verify the copy's terms on the source page."
+        },
+        {
+          "id": "W7222915598",
+          "title": "Calcination-Induced Structural Evolution of Nickel Phosphate and Its Impact on Charge-Storage Kinetics",
+          "authors": [
+            "Alia Rosli",
+            "Fatin Saiha Omar",
+            "Aisyah Azizi",
+            "Artiqah Khairudin"
+          ],
+          "publicationDate": "2026-12-01",
+          "year": 2026,
+          "type": "article",
+          "doi": "https://doi.org/10.66514/ssst34-2-165-175",
+          "openAlexUrl": "https://openalex.org/W7222915598",
+          "sourceName": "Solid State Science and Technology",
+          "sourceUrl": null,
+          "landingPageUrl": "https://doi.org/10.66514/ssst34-2-165-175",
+          "pdfUrl": "https://journal.massmalaysia.org/ojs/index.php/ssst/article/download/706/727/1842",
+          "openAccessStatus": "bronze",
+          "license": null,
+          "citedByCount": 0,
+          "disciplineId": "materials-science",
+          "evidenceNote": "OpenAlex lists an open-access location; verify the copy's terms on the source page."
+        },
+        {
+          "id": "W7223163774",
+          "title": "Psychometric Evaluation and Cognitive Correlates of the Tactile Mental Cutting Test: Investigating Reliability, Validity, Gender Differences in Spatial Ability, Executive Function and Social Emotional Competence Among Native American Elementary Students",
+          "authors": [
+            "Sujata Basnet"
+          ],
+          "publicationDate": "2026-12-01",
+          "year": 2026,
+          "type": "article",
+          "doi": null,
+          "openAlexUrl": "https://openalex.org/W7223163774",
+          "sourceName": "Digital Commons - USU (Utah State University)",
+          "sourceUrl": null,
+          "landingPageUrl": "https://digitalcommons.usu.edu/etd2023/946",
+          "pdfUrl": "https://digitalcommons.usu.edu/context/etd2023/article/1955/viewcontent/ENEDetd2026Dec_Basnet_Sujata.pdf",
+          "openAccessStatus": "green",
+          "license": null,
+          "citedByCount": 0,
+          "disciplineId": "materials-science",
+          "evidenceNote": "OpenAlex lists an open-access location; verify the copy's terms on the source page."
+        }
+      ]
+    },
+    {
+      "id": "energy",
+      "name": "Energy",
+      "query": "energy storage solar photovoltaics",
+      "recordsReturned": 5,
+      "records": [
+        {
+          "id": "W7204703293",
+          "title": "From Resource Complementarity to Temporal Integration Behaviour: A Technology-Agnostic Framework for Wind–Solar Hybrid Systems",
+          "authors": [
+            "Miranda Halili",
+            "Valbona Muda",
+            "Driada Mitrushi",
+            "Fjorela Verore"
+          ],
+          "publicationDate": "2026-12-01",
+          "year": 2026,
+          "type": "article",
+          "doi": "https://doi.org/10.13044/j.sdewes.d14.0741",
+          "openAlexUrl": "https://openalex.org/W7204703293",
+          "sourceName": "Journal of Sustainable Development of Energy Water and Environment Systems",
+          "sourceUrl": null,
+          "landingPageUrl": "https://doi.org/10.13044/j.sdewes.d14.0741",
+          "pdfUrl": null,
+          "openAccessStatus": "gold",
+          "license": "cc-by",
+          "citedByCount": 0,
+          "disciplineId": "energy",
+          "evidenceNote": "OpenAlex lists an open-access location; verify the copy's terms on the source page."
+        },
+        {
+          "id": "W7204708865",
+          "title": "Optimal Sizing and Power System Analysis of Hybrid Renewable Energy Systems for Sustainable Tourism in Mangrove Regions Using HOMER Pro and DIgSILENT PowerFactory",
+          "authors": [
+            "Md Abu Rayhan",
+            "Akhlaqur Rahman",
+            "Hadiuzzaman",
+            "Sk. A. Shezan",
+            "Md. Fatin Ishraque",
+            "Ezzeddine Touti"
+          ],
+          "publicationDate": "2026-12-01",
+          "year": 2026,
+          "type": "article",
+          "doi": "https://doi.org/10.13044/j.sdewes.d14.0747",
+          "openAlexUrl": "https://openalex.org/W7204708865",
+          "sourceName": "Journal of Sustainable Development of Energy Water and Environment Systems",
+          "sourceUrl": null,
+          "landingPageUrl": "https://doi.org/10.13044/j.sdewes.d14.0747",
+          "pdfUrl": null,
+          "openAccessStatus": "gold",
+          "license": "cc-by",
+          "citedByCount": 1,
+          "disciplineId": "energy",
+          "evidenceNote": "OpenAlex lists an open-access location; verify the copy's terms on the source page."
+        },
+        {
+          "id": "W7204721791",
+          "title": "Groundwater Extraction Systems Using the Rope Pump and the Manual Volumetric Pump: A Case Study in Chachapoyas, Amazonas, Peru",
+          "authors": [
+            "Homar Santillan Gomez",
+            "Wildor Gosgot Ángeles",
+            "Merbelita Yalta Chappa",
+            "Diana Carina Mori Servan",
+            "Manuel Oliva Cruz",
+            "Oscar Andrés Gamarra Torres",
+            "Carla Ramírez",
+            "Miguel Ángel Barrena Gurbillón"
+          ],
+          "publicationDate": "2026-12-01",
+          "year": 2026,
+          "type": "article",
+          "doi": "https://doi.org/10.13044/j.sdewes.d14.0751",
+          "openAlexUrl": "https://openalex.org/W7204721791",
+          "sourceName": "Journal of Sustainable Development of Energy Water and Environment Systems",
+          "sourceUrl": null,
+          "landingPageUrl": "https://doi.org/10.13044/j.sdewes.d14.0751",
+          "pdfUrl": null,
+          "openAccessStatus": "gold",
+          "license": "cc-by",
+          "citedByCount": 0,
+          "disciplineId": "energy",
+          "evidenceNote": "OpenAlex lists an open-access location; verify the copy's terms on the source page."
+        },
+        {
+          "id": "W7204724640",
+          "title": "Energy Planning: A Fuzzy Multi-Objective Tool for Sustainable Energy Mixes in Colombia",
+          "authors": [
+            "Nicolas Cabrera",
+            "A.M. Rosso-Cerón",
+            "Viatcheslav Kafarov"
+          ],
+          "publicationDate": "2026-12-01",
+          "year": 2026,
+          "type": "article",
+          "doi": "https://doi.org/10.13044/j.sdewes.d14.0757",
+          "openAlexUrl": "https://openalex.org/W7204724640",
+          "sourceName": "Journal of Sustainable Development of Energy Water and Environment Systems",
+          "sourceUrl": null,
+          "landingPageUrl": "https://doi.org/10.13044/j.sdewes.d14.0757",
+          "pdfUrl": null,
+          "openAccessStatus": "gold",
+          "license": "cc-by",
+          "citedByCount": 0,
+          "disciplineId": "energy",
+          "evidenceNote": "OpenAlex lists an open-access location; verify the copy's terms on the source page."
+        },
+        {
+          "id": "W7213538494",
+          "title": "Comparative analysis of powertrains based on Well-to-Wheel efficiency metrics",
+          "authors": [
+            "DAN MIHAI FILIMON",
+            "Constantin-Cosmin Danci",
+            "V Teodorașcu",
+            "Nicolae Vlad Burnete",
+            "Nicolae Burnete"
+          ],
+          "publicationDate": "2026-12-01",
+          "year": 2026,
+          "type": "article",
+          "doi": "https://doi.org/10.56958/jesi.2026.11.1.93",
+          "openAlexUrl": "https://openalex.org/W7213538494",
+          "sourceName": "Journal of Engineering Sciences and Innovation",
+          "sourceUrl": null,
+          "landingPageUrl": "https://doi.org/10.56958/jesi.2026.11.1.93",
+          "pdfUrl": "https://doi.org/10.56958/jesi.2026.11.1.93",
+          "openAccessStatus": "bronze",
+          "license": null,
+          "citedByCount": 0,
+          "disciplineId": "energy",
+          "evidenceNote": "OpenAlex lists an open-access location; verify the copy's terms on the source page."
+        }
+      ]
+    },
+    {
+      "id": "neuroscience",
+      "name": "Neuroscience",
+      "query": "neuroscience brain plasticity cognition",
+      "recordsReturned": 4,
+      "records": [
+        {
+          "id": "W4415252176",
+          "title": "Attention and Explicit Knowledge Drive Predictive Sharpening in Early Visual Cortex",
+          "authors": [
+            "Marc Sabio‐Albert",
+            "David Richter",
+            "Lluís Fuentemilla",
+            "Alexis Pérez-Bellido"
+          ],
+          "publicationDate": "2026-12-01",
+          "year": 2026,
+          "type": "article",
+          "doi": "https://doi.org/10.1162/jocn.a.2689",
+          "openAlexUrl": "https://openalex.org/W4415252176",
+          "sourceName": "bioRxiv (Cold Spring Harbor Laboratory)",
+          "sourceUrl": null,
+          "landingPageUrl": "https://doi.org/10.1101/2025.10.16.682824",
+          "pdfUrl": "https://www.biorxiv.org/content/biorxiv/early/2025/10/16/2025.10.16.682824.full.pdf",
+          "openAccessStatus": "green",
+          "license": "cc-by",
+          "citedByCount": 0,
+          "disciplineId": "neuroscience",
+          "evidenceNote": "OpenAlex lists an open-access location; verify the copy's terms on the source page."
+        },
+        {
+          "id": "W7154025526",
+          "title": "The development of electroencephalography microstates from infancy into middle childhood and their associations with behavior.",
+          "authors": [
+            "Caroline Malory Kelsey",
+            "Dashiell D. Sacks",
+            "Asja Abron",
+            "Pauline Vartany",
+            "Kaitlin Mulligan",
+            "Michelle Bosquet Enlow",
+            "Charles A. Nelson"
+          ],
+          "publicationDate": "2026-12-01",
+          "year": 2026,
+          "type": "article",
+          "doi": "https://doi.org/10.1037/dev0002183",
+          "openAlexUrl": "https://openalex.org/W7154025526",
+          "sourceName": "Developmental Psychology",
+          "sourceUrl": null,
+          "landingPageUrl": "https://doi.org/10.1037/dev0002183",
+          "pdfUrl": null,
+          "openAccessStatus": "hybrid",
+          "license": "other-oa",
+          "citedByCount": 2,
+          "disciplineId": "neuroscience",
+          "evidenceNote": "OpenAlex lists an open-access location; verify the copy's terms on the source page."
+        },
+        {
+          "id": "W7165523368",
+          "title": "Sistema vestibular y demencias: ¿Cuál es el nexo entre una alteración vestibular y las disfunciones cognitivas? Una revisión narrativa",
+          "authors": [
+            "Cristián Aedo"
+          ],
+          "publicationDate": "2026-12-01",
+          "year": 2026,
+          "type": "article",
+          "doi": "https://doi.org/10.4067/s0718-4816202600011541",
+          "openAlexUrl": "https://openalex.org/W7165523368",
+          "sourceName": "Revista de otorrinolaringología y cirugía de cabeza y cuello",
+          "sourceUrl": null,
+          "landingPageUrl": "https://doi.org/10.4067/s0718-4816202600011541",
+          "pdfUrl": "https://www.scielo.cl/pdf/orl/v86n1/0718-4816-orl-86-01-0084.pdf",
+          "openAccessStatus": "diamond",
+          "license": "cc-by",
+          "citedByCount": 0,
+          "disciplineId": "neuroscience",
+          "evidenceNote": "OpenAlex lists an open-access location; verify the copy's terms on the source page."
+        },
+        {
+          "id": "W7225766455",
+          "title": "Comparison of the Effectiveness of Aerobic Exercise Training and Neuro-Linguistic Programming (NLP) Strategies on Executive Functions in Students with Learning Disabilities",
+          "authors": [
+            "Faezeh Babaee Arboosara",
+            "Ali Taghvaei Neya",
+            "Hoshang Jadidi"
+          ],
+          "publicationDate": "2026-12-01",
+          "year": 2026,
+          "type": "article",
+          "doi": null,
+          "openAlexUrl": "https://openalex.org/W7225766455",
+          "sourceName": "The Psychological Research in Individuals with Exceptional Needs",
+          "sourceUrl": null,
+          "landingPageUrl": "https://journals.kmanpub.com/index.php/prien/article/view/6667",
+          "pdfUrl": "https://journals.kmanpub.com/index.php/prien/article/download/6667/12350",
+          "openAccessStatus": "diamond",
+          "license": "cc-by-nc",
+          "citedByCount": 0,
+          "disciplineId": "neuroscience",
+          "evidenceNote": "OpenAlex lists an open-access location; verify the copy's terms on the source page."
+        }
+      ]
+    },
+    {
+      "id": "mathematics",
+      "name": "Mathematics",
+      "query": "mathematics automated theorem proving",
+      "recordsReturned": 5,
+      "records": [
+        {
+          "id": "W7165891066",
+          "title": "Statistically valid post-training hyperparameter selection",
+          "authors": [
+            "Amirmohammad Farzaneh",
+            "Osvaldo Simeone"
+          ],
+          "publicationDate": "2026-12-02",
+          "year": 2026,
+          "type": "article",
+          "doi": "https://doi.org/10.1108/ftsig-06-2026-0140",
+          "openAlexUrl": "https://openalex.org/W7165891066",
+          "sourceName": "Foundations and Trends® in Signal Processing",
+          "sourceUrl": null,
+          "landingPageUrl": "https://doi.org/10.1108/ftsig-06-2026-0140",
+          "pdfUrl": null,
+          "openAccessStatus": "diamond",
+          "license": null,
+          "citedByCount": 4,
+          "disciplineId": "mathematics",
+          "evidenceNote": "OpenAlex lists an open-access location; verify the copy's terms on the source page."
+        },
+        {
+          "id": "W7204216792",
+          "title": "Pieces Solving a Puzzle: Emerging Roles and Cross-Field Analogies During a Distributed Epistemic Game",
+          "authors": [
+            "Jenna Matthews"
+          ],
+          "publicationDate": "2026-12-01",
+          "year": 2026,
+          "type": "article",
+          "doi": null,
+          "openAlexUrl": "https://openalex.org/W7204216792",
+          "sourceName": "Digital Commons - USU (Utah State University)",
+          "sourceUrl": null,
+          "landingPageUrl": "https://digitalcommons.usu.edu/etd2023/928",
+          "pdfUrl": "https://digitalcommons.usu.edu/cgi/viewcontent.cgi?article=1939&context=etd2023",
+          "openAccessStatus": "green",
+          "license": null,
+          "citedByCount": 0,
+          "disciplineId": "mathematics",
+          "evidenceNote": "OpenAlex lists an open-access location; verify the copy's terms on the source page."
+        },
+        {
+          "id": "W7224822651",
+          "title": "Classification of cardiac ECG signals using quadratic discriminant analysis for atrial fibrillation",
+          "authors": [
+            "Wameedh Raad Fathel",
+            "Marwah Nabeel Ibrahim Al-siraj",
+            "Maysaloon Abed Qasim",
+            "Marwa Mawfaq Mohamedsheet Al-Hatab"
+          ],
+          "publicationDate": "2026-12-01",
+          "year": 2026,
+          "type": "article",
+          "doi": "https://doi.org/10.11591/ijict.v15i4.pp1851-1860",
+          "openAlexUrl": "https://openalex.org/W7224822651",
+          "sourceName": "International Journal of Informatics and Communication Technology (IJ-ICT)",
+          "sourceUrl": null,
+          "landingPageUrl": "https://doi.org/10.11591/ijict.v15i4.pp1851-1860",
+          "pdfUrl": "https://ijict.iaescore.com/index.php/IJICT/article/download/21829/13496",
+          "openAccessStatus": "diamond",
+          "license": "cc-by",
+          "citedByCount": 0,
+          "disciplineId": "mathematics",
+          "evidenceNote": "OpenAlex lists an open-access location; verify the copy's terms on the source page."
+        },
+        {
+          "id": "W7225961162",
+          "title": "Two-level displacement decomposition preconditioners for linear elasticity",
+          "authors": [
+            "Artem Napov",
+            "Siham Boukhris",
+            "Yvan Notay"
+          ],
+          "publicationDate": "2026-12-01",
+          "year": 2026,
+          "type": "article",
+          "doi": null,
+          "openAlexUrl": "https://openalex.org/W7225961162",
+          "sourceName": "Dépôt institutionnel de l'Université libre de Bruxelles (Université Libre de Bruxelles)",
+          "sourceUrl": null,
+          "landingPageUrl": "http://hdl.handle.net/2013/ULB-DIPOT:oai:dipot.ulb.ac.be:2013/416572",
+          "pdfUrl": "https://dipot.ulb.ac.be/dspace/bitstream/2013/416572/3/ganmn2501rev.pdf",
+          "openAccessStatus": "green",
+          "license": "other-oa",
+          "citedByCount": 0,
+          "disciplineId": "mathematics",
+          "evidenceNote": "OpenAlex lists an open-access location; verify the copy's terms on the source page."
+        },
+        {
+          "id": "W7240538259",
+          "title": "Elliptic curve certificate scheme with privacy and revocation support for internet of things-based agriculture",
+          "authors": [
+            "Rachid Tahri",
+            "Abdellah Ouammou",
+            "Abdellatif Lasbahani",
+            "Balouki Youssef"
+          ],
+          "publicationDate": "2026-12-01",
+          "year": 2026,
+          "type": "article",
+          "doi": "https://doi.org/10.11591/ijai.v15.i6.pp5949-5959",
+          "openAlexUrl": "https://openalex.org/W7240538259",
+          "sourceName": "IAES International Journal of Artificial Intelligence",
+          "sourceUrl": null,
+          "landingPageUrl": "https://doi.org/10.11591/ijai.v15.i6.pp5949-5959",
+          "pdfUrl": "https://ijai.iaescore.com/index.php/IJAI/article/download/29847/15545",
+          "openAccessStatus": "diamond",
+          "license": "cc-by-sa",
+          "citedByCount": 0,
+          "disciplineId": "mathematics",
+          "evidenceNote": "OpenAlex lists an open-access location; verify the copy's terms on the source page."
+        }
+      ]
+    },
+    {
+      "id": "climate",
+      "name": "Climate & Earth Systems",
+      "query": "climate change adaptation resilience",
+      "recordsReturned": 3,
+      "records": [
+        {
+          "id": "W7152688088",
+          "title": "The Decoupling Dilemma: Analyzing the CO₂ Delta with India’s Growth and National Action Plan on Climate Change",
+          "authors": [
+            "Manish Patel"
+          ],
+          "publicationDate": "2026-12-02",
+          "year": 2026,
+          "type": "article",
+          "doi": "https://doi.org/10.69557/ujrra.v5i1.258",
+          "openAlexUrl": "https://openalex.org/W7152688088",
+          "sourceName": "TMP Universal Journal of Research and Review Archives.",
+          "sourceUrl": null,
+          "landingPageUrl": "https://doi.org/10.69557/ujrra.v5i1.258",
+          "pdfUrl": "https://tmp.twistingmemoirs.com/index.php/ujrra/article/download/258/496",
+          "openAccessStatus": "hybrid",
+          "license": "cc-by",
+          "citedByCount": 0,
+          "disciplineId": "climate",
+          "evidenceNote": "OpenAlex lists an open-access location; verify the copy's terms on the source page."
+        },
+        {
+          "id": "W7112178875",
+          "title": "A digital twin system for retail inventory & sales management : From conceptual architecture to a functional AI-enhanced prototype",
+          "authors": [
+            "Isuru Indrajith Kaldera Hollupathirage"
+          ],
+          "publicationDate": "2026-12-01",
+          "year": 2026,
+          "type": "dissertation",
+          "doi": "https://doi.org/10.5281/zenodo.20236598",
+          "openAlexUrl": "https://openalex.org/W7112178875",
+          "sourceName": "LUTPub (LUT University)",
+          "sourceUrl": null,
+          "landingPageUrl": "https://lutpub.lut.fi/handle/10024/170818",
+          "pdfUrl": "https://lutpub.lut.fi/bitstream/10024/170818/1/Mastersthesis_Hollupathirage_Isuru.pdf",
+          "openAccessStatus": "green",
+          "license": "other-oa",
+          "citedByCount": 1,
+          "disciplineId": "climate",
+          "evidenceNote": "OpenAlex lists an open-access location; verify the copy's terms on the source page."
+        },
+        {
+          "id": "W7161111001",
+          "title": "Adversity, psychological strengths, and well-being during collective trauma: Results from a nationally representative, probability-based U.S. sample.",
+          "authors": [
+            "Xumeng Yan",
+            "Nickolas M. Jones",
+            "Ellen Alison Holman",
+            "Roxane Cohen Silver",
+            "Dana Rose Garfin"
+          ],
+          "publicationDate": "2026-12-01",
+          "year": 2026,
+          "type": "article",
+          "doi": "https://doi.org/10.1037/tra0002129",
+          "openAlexUrl": "https://openalex.org/W7161111001",
+          "sourceName": "Psychological Trauma Theory Research Practice and Policy",
+          "sourceUrl": null,
+          "landingPageUrl": "https://doi.org/10.1037/tra0002129",
+          "pdfUrl": "https://psycnet.apa.org/fulltext/2027-67893-001.pdf",
+          "openAccessStatus": "hybrid",
+          "license": "cc-by-nc-nd",
+          "citedByCount": 1,
+          "disciplineId": "climate",
+          "evidenceNote": "OpenAlex lists an open-access location; verify the copy's terms on the source page."
+        }
+      ]
+    },
+    {
+      "id": "medicine",
+      "name": "Medicine & Biotechnology",
+      "query": "gene therapy precision medicine",
+      "recordsReturned": 2,
+      "records": [
+        {
+          "id": "W7140276125",
+          "title": "tDCS improves early Alzheimer’s disease by synaptic vesicle fusion and release",
+          "authors": [
+            "Yue-Yang Zhuang",
+            "Jiamin Yan",
+            "Tie-Cheng Wu",
+            "Wen-shan Xu",
+            "Bao Jun Wu",
+            "Xi Xie",
+            "Wen-Ju Wang",
+            "Huawei Lin"
+          ],
+          "publicationDate": "2026-12-01",
+          "year": 2026,
+          "type": "article",
+          "doi": "https://doi.org/10.1016/j.mmr.2026.100003",
+          "openAlexUrl": "https://openalex.org/W7140276125",
+          "sourceName": "Military Medical Research",
+          "sourceUrl": null,
+          "landingPageUrl": "https://doi.org/10.1016/j.mmr.2026.100003",
+          "pdfUrl": null,
+          "openAccessStatus": "diamond",
+          "license": "cc-by",
+          "citedByCount": 0,
+          "disciplineId": "medicine",
+          "evidenceNote": "OpenAlex lists an open-access location; verify the copy's terms on the source page."
+        },
+        {
+          "id": "W7140316738",
+          "title": "3D bioprinting of tissues and organs for systemic diseases and localized injuries",
+          "authors": [
+            "W Ng",
+            "Paulo Bártolo"
+          ],
+          "publicationDate": "2026-12-01",
+          "year": 2026,
+          "type": "review",
+          "doi": "https://doi.org/10.1016/j.mmr.2026.100006",
+          "openAlexUrl": "https://openalex.org/W7140316738",
+          "sourceName": "Military Medical Research",
+          "sourceUrl": null,
+          "landingPageUrl": "https://doi.org/10.1016/j.mmr.2026.100006",
+          "pdfUrl": null,
+          "openAccessStatus": "diamond",
+          "license": "cc-by",
+          "citedByCount": 35,
+          "disciplineId": "medicine",
+          "evidenceNote": "OpenAlex lists an open-access location; verify the copy's terms on the source page."
+        }
+      ]
+    },
+    {
+      "id": "society",
+      "name": "Society & Technology",
+      "query": "artificial intelligence labor social inequality",
+      "recordsReturned": 4,
+      "records": [
+        {
+          "id": "W7236932512",
+          "title": "Beyond Maternal Risk Factors: Interpreting Temporal Trends in Postpartum Haemorrhage and Eclampsia, and Lessons from Eclampsia Care. Population-based studies and clinical audit",
+          "authors": [
+            "Camilla Tjønneland Mentzoni"
+          ],
+          "publicationDate": "2026-12-02",
+          "year": 2026,
+          "type": "dissertation",
+          "doi": null,
+          "openAlexUrl": "https://openalex.org/W7236932512",
+          "sourceName": "NVA (Nasjonalt vitenarkiv)",
+          "sourceUrl": null,
+          "landingPageUrl": "https://hdl.handle.net/11250/5598403",
+          "pdfUrl": null,
+          "openAccessStatus": "green",
+          "license": "cc-by-nc-sa",
+          "citedByCount": 0,
+          "disciplineId": "society",
+          "evidenceNote": "OpenAlex lists an open-access location; verify the copy's terms on the source page."
+        },
+        {
+          "id": "W7223098891",
+          "title": "Between policy promises and colonial legacies: A systematic review of power asymmetries and preservation mechanisms in Philippine languages",
+          "authors": [
+            "Mark Kevin Astrero",
+            "Darius King Galo"
+          ],
+          "publicationDate": "2026-12-01",
+          "year": 2026,
+          "type": "review",
+          "doi": "https://doi.org/10.53378/jhtcr.353388",
+          "openAlexUrl": "https://openalex.org/W7223098891",
+          "sourceName": "Journal of Hospitality Tourism & Cultural Research",
+          "sourceUrl": null,
+          "landingPageUrl": "https://doi.org/10.53378/jhtcr.353388",
+          "pdfUrl": "https://iiari.org/wp-content/uploads/jhtcr.v2.4.567.pdf",
+          "openAccessStatus": "gold",
+          "license": "cc-by",
+          "citedByCount": 0,
+          "disciplineId": "society",
+          "evidenceNote": "OpenAlex lists an open-access location; verify the copy's terms on the source page."
+        },
+        {
+          "id": "W7225212262",
+          "title": "Intersectional Realities and Adaptive Leadership: A Phenomenological Study of Black Women Administrators in Higher Education",
+          "authors": [
+            "Jocelyn Vernet"
+          ],
+          "publicationDate": "2026-12-01",
+          "year": 2026,
+          "type": "article",
+          "doi": null,
+          "openAlexUrl": "https://openalex.org/W7225212262",
+          "sourceName": "Digital Commons - East Tennessee State University (East Tennessee State University)",
+          "sourceUrl": null,
+          "landingPageUrl": "https://dc.etsu.edu/etd/4775",
+          "pdfUrl": "https://dc.etsu.edu/context/etd/article/6335/viewcontent/VernetJ102326f.pdf",
+          "openAccessStatus": "green",
+          "license": "cc-by",
+          "citedByCount": 0,
+          "disciplineId": "society",
+          "evidenceNote": "OpenAlex lists an open-access location; verify the copy's terms on the source page."
+        },
+        {
+          "id": "W7225729089",
+          "title": "Demographic resilience of Ukraine: quantitative and structural transformations of the population amid the war (part 1)",
+          "authors": [
+            "Gulbarshyn Chepurko"
+          ],
+          "publicationDate": "2026-12-01",
+          "year": 2026,
+          "type": "article",
+          "doi": "https://doi.org/10.15407/sociology2026.04.034",
+          "openAlexUrl": "https://openalex.org/W7225729089",
+          "sourceName": "Sociology Theory Methods Marketing",
+          "sourceUrl": null,
+          "landingPageUrl": "https://doi.org/10.15407/sociology2026.04.034",
+          "pdfUrl": "https://vivauniversity.wordpress.com/wp-content/uploads/2014/02/flick-2009-an-introduction-to-qualitative-research-full-book.pdf",
+          "openAccessStatus": "diamond",
+          "license": "other-oa",
+          "citedByCount": 0,
+          "disciplineId": "society",
+          "evidenceNote": "OpenAlex lists an open-access location; verify the copy's terms on the source page."
+        }
+      ]
+    }
+  ]
+}
