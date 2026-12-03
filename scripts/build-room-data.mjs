@@ -25,6 +25,17 @@ const pid = (id) => {
   pIdx.set(id, papers.length - 1); return papers.length - 1;
 };
 const ids = (a) => (a || []).map(pid).filter((x) => x != null);
+// Relevance gate (rule-based): a lane work must name the phrase (a stem of one of its words) in its own title,
+// be in English or carry an English title, and not be a bare repository deposit.
+const STOP = new Set(["and", "the", "with", "from", "fiction", "novel", "stories", "literature", "life", "lives"]);
+const stems = (ph) => String(ph || "").toLowerCase().split(/[^a-z]+/).filter((w) => w.length >= 4 && !STOP.has(w)).map((w) => w.slice(0, Math.max(4, w.length - 2)));
+const NON_EN = /\b(de|da|do|dos|das|la|las|los|el|del|und|der|die|das|les|des|une|em|para|uma|nel|della|och)\b/i;
+const EN = /\b(the|of|and|in|on|for|with|a|an|to)\b/i;
+const relevant = (ph) => { const st = stems(ph); return (id) => { const p = P[id]; if (!p) return false; const t = String(p.t || "").toLowerCase();
+  if (/zenodo|figshare|ssrn electronic/i.test(p.venue || "")) return false;
+  if (NON_EN.test(t) && !EN.test(t)) return false;
+  return !st.length || st.some((s) => t.includes(s)); }; };
+const lanesOf = (T) => { const ok = relevant(T.phrase); return [T.history, T.evidence, T.latest, T.other].map((a) => ids((a || []).filter(ok))); };
 
 // venue (P1): Harry Hartog shelves
 const vshelves = (v3.venue?.shelves || []).map((s) => ({ id: s.id, title: s.title, by: s.by, note: s.note, src: s.source, items: s.items.filter((x) => x.isbn).map((x) => "hh-" + x.isbn) }));
@@ -56,9 +67,15 @@ for (const id of onShelf) {
     wc: `https://search.worldcat.org/search?q=${base.isbn ? "bn:" + base.isbn : encodeURIComponent(base.t)}`,
     phrase: L?.phrase || null,
     frm: !L ? null : L.late ? `new on the shelf since the last research pass, so the ${L.section} section's phrase for now` : L.own ? (L.by === "tda" ? "phrase assigned by TDA from the publisher description" : L.by === "bic" ? "the shop's own BIC subject for this book" : "the book's catalogue subject on Open Library") : `no usable subject, so the ${L.section} section's phrase`,
-    lanes: T ? [ids(T.history), ids(T.evidence), ids(T.latest), ids(T.other)] : [[], [], [], []],
+    lanes: T ? lanesOf(T) : [[], [], [], []],
     ...(hh ? { shop: { price: hh.price, url: hh.url, available: hh.available, rank: hh.rank } } : {}),
   };
+}
+// "Also on this phrase": other books on the shelves the librarian filed under the same phrase (covers first).
+const byPhrase = {}; for (const [id, b] of Object.entries(books)) if (b.phrase) (byPhrase[b.phrase] ||= []).push(id);
+for (const [id, b] of Object.entries(books)) {
+  const seen = new Set([b.t.toLowerCase()]);
+  b.like = (byPhrase[b.phrase] || []).filter((x) => x !== id).sort((x, y) => !!books[y].img - !!books[x].img).filter((x) => { const t = books[x].t.toLowerCase(); if (seen.has(t)) return false; seen.add(t); return true; }).slice(0, 6);
 }
 const questions = v3.questions.map((q) => ({ w: q.wing, q: q.q, n: q.name, src: q.src, c: q.n12 ?? 0, lm: ids(q.landmark), rc: ids(q.recent), rv: ids(q.reviews) }));
 const debates = Object.fromEntries(Object.entries(v3.debates).map(([w, ds]) => [w, ds.map((d) => ({ t: pid(d.target), r: ids(d.replies), n: d.n })).filter((d) => d.t != null)]));

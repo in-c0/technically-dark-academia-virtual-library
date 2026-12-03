@@ -245,3 +245,5 @@ a{color:inherit}
 
 .bhead{height:auto;min-height:78px;padding:8px 16px;flex-wrap:wrap;gap:4px 18px}
 .bhead p{flex:1 1 260px;min-width:240px}
+
+.likes{display:grid;grid-template-columns:repeat(3,58px);gap:10px 12px;padding:6px 4px}

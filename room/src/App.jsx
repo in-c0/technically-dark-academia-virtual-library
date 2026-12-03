@@ -124,6 +124,7 @@ export default function App({ D }) {
         tabR: { title: S['trending-daily'].title, items: S['trending-daily'].items.slice(0, 14), per: 7, w: 62, h: 93, note: <>On <Ext href={S['trending-daily'].src?.url}>Open Library</Ext>, published since 2005. Reader activity, not a sales chart.</> },
         bayL: { title: 'Stories, poetry, art', note: 'Filed by subject on Open Library, ordered by reading-log activity.', rows: ['new', 'sec-fiction', 'sec-thriller', 'sec-fantasy', 'sec-young', 'sec-poetry', 'sec-art'].map((k) => S[k]).filter(Boolean) },
         bayR: { title: 'Science, ideas, lives', note: 'Filed by subject on Open Library, ordered by reading-log activity.', rows: ['sec-science', 'sec-tech', 'sec-history', 'sec-philosophy', 'sec-psychology', 'sec-business', 'sec-biography'].map((k) => S[k]).filter(Boolean) } };
+  for (const side of ['bayL', 'bayR']) { const seen = new Set(); floorPlan[side] = { ...floorPlan[side], rows: floorPlan[side].rows.map((r) => ({ ...r, items: r.items.filter((x) => { const t = (D.books[x]?.t || x).toLowerCase(); if (seen.has(t)) return false; seen.add(t); return true; }) })) }; }
   const floorBooks = useMemo(() => [...new Set([...floorPlan.tabL.items, ...floorPlan.tabR.items, ...floorPlan.bayL.rows.flatMap((r) => r.items.slice(0, 8)), ...floorPlan.bayR.rows.flatMap((r) => r.items.slice(0, 8))])], [shop, D]); // eslint-disable-line
 
   /* ---------- camera ---------- */
@@ -171,7 +172,7 @@ export default function App({ D }) {
     const l = L.current, c = cam.current, wide = l.vw / c.s >= 1500; let list;
     if (floor === 'up') list = [...D.wings.map((w, n) => ({ x: l.BX + l.BP * n + l.BW / 2, name: w.name })), ...(D.tree ? [{ x: l.BX + l.BP * D.wings.length + l.BW / 2, name: D.tree.q }] : [])];
     else {
-      const b = book && D.books[book], n = (t, i) => (b ? t + ' · ' + b.lanes[i].length : '');
+      const b = book && D.books[book], n = (t, i) => (!b ? '' : !b.lanes[i].length && i && i < 3 && b.like.length ? 'Also here · ' + b.like.length : t + ' · ' + b.lanes[i].length);
       list = [{ x: 0, name: b ? n('History', 0) : floorPlan.bayL.title }];
       if (!wide) list.push({ x: 1130, name: b ? n('Latest research', 2) : floorPlan.tabL.title });
       list.push({ x: PW / 2, name: wide ? (b ? 'Latest research and evidence' : shop ? 'Harry Hartog tables' : 'The front tables') : 'The window' });
@@ -265,9 +266,13 @@ export default function App({ D }) {
           {living ? (P ? (
             <>
               <AnimatedContent key={book + laneIdx} trigger="mount" distance={22} reverse duration={0.34} stagger={0.045} className="pile" style={{ flexDirection: 'column' }}>
-                {items.length ? items.map((p, n) => <Spine key={p.i} p={p} n={items.length - n} year onPaper={setPaperI} />) : <div className="empty">{none}</div>}
+                {items.length ? items.map((p, n) => <Spine key={p.i} p={p} n={items.length - n} year onPaper={setPaperI} />)
+                  : b.like.length ? <div className="likes">{b.like.slice(0, 6).map((x) => <Cover key={x} D={D} id={x} w={58} h={87} onPick={pick} />)}</div>
+                  : <div className="empty">{none}</div>}
               </AnimatedContent>
-              <div className="sign" style={{ bottom: (items.length ? items.length * 62 : 92) + 26 }}><h2><Flap text={laneTitle + (items.length ? ' · ' + items.length : '')} size={17} /></h2><p>{laneRule}</p></div>
+              <div className="sign" style={{ bottom: (items.length ? items.length * 62 : b.like.length ? 212 : 92) + 26 }}>{items.length || !b.like.length
+                ? <><h2><Flap text={laneTitle + (items.length ? ' · ' + items.length : '')} size={17} /></h2><p>{laneRule}</p></>
+                : <><h2><Flap text={'Also on these shelves · ' + b.like.length} size={17} /></h2><p>No {laneTitle.toLowerCase()} on {ph} passed the relevance rule, so this table holds other books the librarian filed under {ph}.</p></>}</div>
             </>
           ) : <div className="pile"><div className="empty">Fetching the research…</div></div>) : null}
         </div>

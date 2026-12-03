@@ -161,3 +161,8 @@ Asked live with AskUserQuestion, 2026-12-02 ~18:50 AEST. Her answers verbatim:
 | EX-C4 | deep link `#b=<id>`, `#up`, `#shop`; resume ("Back to <title>"); invalid id falls back to the floor |
 | EX-C8 | "N new since your last visit" on the lectern |
 | GV1 | the window lists the 4 tour-verified libraries and opens the V2 globe |
+
+### Judge run 2026-12-03 (before merge)
+- `scripts/judge_v3.py`: 66/66 (desktop 1440×900, laptop 1280×720, phone 390×844; videos recorded).
+- Outside judge (different model, screenshots + recording frames vs the vision docs): SHIP AFTER FIXES. Fixed before merge: relevance gate on every lane (the phrase must appear in the work's own title, English titles, no bare repository deposits); an empty Evidence or Latest table now holds other books the librarian filed under the same phrase, and says so; duplicate books across a bay's rows removed; Open Library `franchise:`/`series:` tags no longer used as topics; shop blurbs read at build time for theme labels (not shipped).
+- Left: about half the Harry Hartog books have no Open Library cover (TDA does not copy the shop's images); 49 novels still use the fiction section's phrase; Debates and the question tree were not in the outside judge's frames.
