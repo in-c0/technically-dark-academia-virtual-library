@@ -11,6 +11,8 @@ const living = JSON.parse(await readFile("data/living.json", "utf8"));
 const questions = JSON.parse(await readFile("content/research/questions.json", "utf8"));
 const auSubj = JSON.parse(await readFile("content/catalogue/au-subjects-2026-12-02.json", "utf8"));
 const extraSubjects = Object.fromEntries(Object.entries(auSubj.books).map(([k, v]) => ["au-" + k, v.subjects]));
+const nt = (t) => String(t || "").toLowerCase().replace(/[^a-z0-9]+/g, " ").trim();
+const auByTitle = Object.fromEntries(Object.keys(auSubj.books).map((k) => [nt(core.books["au-" + k]?.t), "au-" + k]).filter(([t]) => t));
 let prev = null; try { prev = JSON.parse(await readFile("data/v3.json", "utf8")); } catch {}
 const snap = { ...core, books: { ...living.books, ...core.books } };
 const logs = [];
@@ -33,7 +35,9 @@ for (const sh of venue?.shelves || []) {
     const GEN = /^(age groups|interest age|diaries|advice on|general|children's|teenage|self-help & personal development|fiction|literary studies)/i;
     const bic = it.tags.filter((t) => /^bic_subject_/.test(t)).map((t) => t.replace(/^bic_subject_/, "").trim()).map((t) => { const [h, r] = t.split(/:\s*/); return r && GEN.test(h) ? r : h; }).filter((t) => !GEN.test(t));
     const genre = (it.tags.find((t) => /^genre_/.test(t)) || "").replace(/^genre_/, "");
-    snap.books[id] ||= { id, t: it.title, a: it.author ? [it.author] : [], isbn: it.isbn, subj: [...new Set(bic)], sec: GENRE[genre] || null, cover: { isbn: it.isbn, of: "isbn" }, why: "venue" };
+    // the same title on the front table already has TDA-assigned phrases: reuse them for the shop's edition
+    if (auByTitle[nt(it.title)]) extraSubjects[id] = extraSubjects[auByTitle[nt(it.title)]];
+    snap.books[id] ||= { id, t: it.title, a: it.author ? [it.author] : [], isbn: it.isbn, subj: [...new Set([...bic, ...(it.themes || [])])], sec: GENRE[genre] || null, cover: { isbn: it.isbn, of: "isbn" }, why: "venue" };
   }
   venueShelves.push({ id: sh.id, title: sh.title, items, section: null });
 }

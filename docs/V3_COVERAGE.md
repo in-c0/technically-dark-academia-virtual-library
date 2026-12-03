@@ -142,3 +142,22 @@ Asked live with AskUserQuestion, 2026-12-02 ~18:50 AEST. Her answers verbatim:
 - Bestseller refresh: **"Snapshot + stale flag (Recommended)"** → S7 partial, S8 deferred.
 - Upcoming breakthroughs / Rising-fast proxy: **"Cut it entirely"** → R7 cut; originality also cut (R8).
 - Design process: **"3 candidates first"** → CVF `ops/incubate/PLAYBOOK.md`: one shared real-content bundle, three directions that differ in kind built by agents that do not see each other, Ji picks with one tap, then the pick is implemented here, judged against this table, merged and deployed.
+
+2026-12-03 14:11 AEST, same session:
+- Ji: **"GSAP LENIS REACT-BITS"**, then (AskUserQuestion) picked **C** on the blind pick page (C = candidate `a`, **The Room**; key in CVF `incubation/tda-v3/tournament/.key.json`) and chose **"React로 전환 + 셋 다 그대로"** → the room is a React + Vite app (`room/`) using GSAP (camera, re-shelving timelines), Lenis (contained smooth scrolling in banners and the shelf list; the page itself never scrolls) and React Bits components (SplitFlapText signage, AnimatedContent re-shelving, GradualBlur panel edges, CountUp counts; MIT + Commons Clause, licence kept in `room/src/bits/LICENSE.md`). V2 moves to `/v2/` (its globe stays the Living World behind the window); `/classic/` unchanged.
+
+## Build status (filled at the end of V3; judge = `scripts/judge_v3.py` + outside model)
+
+| ID | Built as |
+|---|---|
+| S1, S2, S5, S10, S11 | The Room: hall plate as the space, stations by camera move (GSAP ≤ 520 ms, instant under reduced motion), covers anchored to the plate's tables and to its bookcases by a measured homography |
+| S3, S7 | front table = dated AU chart, stamp "checked 2 Dec 2026" |
+| S9 | Open Library covers; no verifiable cover → a cloth binding with title and author (no invented art); non-English work covers replaced (cover language check) |
+| S12 | judge measures no document scroll at 1440×900, 1280×720, 390×844 |
+| S14 | Tab/Enter/arrows/Esc; "All shelves" list view of every shelf and book |
+| L1–L3, L5–L8, L10 | Living Shelf for all books on all shelves (533 incl. the venue): bays and tables re-shelve; four lanes with their rules on split-flap signs |
+| R1–R6, R8, R9 | Upstairs: 10 field banners of open questions + "What is intelligence?" tree banner; debates; across fields; evidence grade on every work |
+| P1-1–P1-6 | Harry Hartog (Sydney): "Harry Hartog" control re-furnishes the room with the shop's own Top 50 and 14 booksellers' shelves; price + "Buy or reserve at Harry Hartog" on every book; E1 label "arranged here by TDA, not the shop's in-store display" |
+| EX-C4 | deep link `#b=<id>`, `#up`, `#shop`; resume ("Back to <title>"); invalid id falls back to the floor |
+| EX-C8 | "N new since your last visit" on the lectern |
+| GV1 | the window lists the 4 tour-verified libraries and opens the V2 globe |

@@ -9,9 +9,13 @@ TDA_V3_BUDGET_MS=300000 timeout 400 node scripts/build-data3.mjs || echo "v3 dat
 rm -rf dist dist-classic
 npm ci --no-audit --no-fund --silent && node scripts/build-site.mjs && mv dist dist-classic
 sed -i 's#<base href="/">#<base href="/classic/">#' dist-classic/index.html
-# 2) v2 at the root
-mkdir -p dist/assets
-cp index.html app.css app.js hero.js world.js _headers dist/
-cp -r data dist/ && cp -r assets/env dist/assets/ && cp -r content dist/
+# 2) v3 room at the root (React + Vite; GSAP, Lenis, React Bits)
+node scripts/build-room-data.mjs
+(cd room && npm ci --no-audit --no-fund --silent && npx vite build --logLevel warn)
+mkdir -p dist && cp -r room/dist/. dist/ && cp _headers dist/
+# 3) v2 kept at /v2/ (its globe is the Living World behind the room's window)
+mkdir -p dist/v2/assets
+cp index.html app.css app.js hero.js world.js dist/v2/
+cp -r data dist/v2/ && cp -r assets/env dist/v2/assets/ && cp -r content dist/v2/
 mv dist-classic dist/classic
 echo "built dist/ with $(du -sh dist | cut -f1)"
